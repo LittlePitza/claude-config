@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this repository are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-10-15
+
+### Added
+
+- **Undercrew**, the general-purpose team: Vane (architecture), Rivet (development), Ferret (bugs), Cistern (databases), Gauge (quality), Neon (frontend and UX), Deadbolt (defensive security), Ledger (Git) and Spark (junior).
+- **Brood**, the `dragon-bg` team: Dragon (tech lead), Scale (frontend and UX), Claw (quality) and Hatchling (junior).
+- `git-conventions` skill: branches, Conventional Commits, staging, history, pushing, pull requests and releases for every repository.
+- `dragon-bg`, `dragon-qa` and `dragon-ux` skills.
+- Installers for Windows and macOS/Linux that link `~/.claude` to this repository and enable the commit-message hook.
+- Quality gates: commit-message hook, repository validator, CI with secret scanning, Dependabot, CODEOWNERS, pull request template, EditorConfig.
+
+### Changed
+
+- All agents written in English, with Mexican Spanish kept as the reporting language.
+- Machine-specific paths replaced with `~/repos/...` so every machine works the same way.
+
+[Unreleased]: https://github.com/LittlePitza/claude-config/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/LittlePitza/claude-config/releases/tag/v1.0.0

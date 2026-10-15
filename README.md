@@ -1,178 +1,293 @@
+<div align="center">
+
 # claude-config
 
-Punto de reunión de mis agentes y skills de Claude Code. Este repo es **la única fuente de verdad**: todas mis computadoras leen de aquí, y cualquier cambio, hecho por mí o por un agente, cae directo en este repo para subirlo y compartirlo.
+**Home of the Undercrew and the Brood: the agents, the shared skills and the rules they work by.**
 
-```
-claude-config/
-├── agents/          12 subagentes (un .md por agente)
-├── skills/          conocimiento compartido que los agentes leen
-│   ├── dragon-bg/   mapa, reglas y trampas del repo dragon-bg
-│   ├── dragon-qa/   checklist y formato de revisión
-│   └── dragon-ux/   sistemas de diseño, accesibilidad y pruebas locales
-└── scripts/
-    ├── install.ps1  instalador para Windows
-    └── install.sh   instalador para macOS / Linux
-```
+Every machine reads from here. Every change lands here.
+
+[![CI](https://github.com/LittlePitza/claude-config/actions/workflows/ci.yml/badge.svg)](https://github.com/LittlePitza/claude-config/actions/workflows/ci.yml)
+
+</div>
 
 ---
 
-## Cómo funciona
+## Contents
 
-Claude Code busca los agentes en `~/.claude/agents/` y las skills en `~/.claude/skills/`. El instalador **no copia** archivos: crea enlaces (*junctions* en Windows, *symlinks* en macOS/Linux) que apuntan a este repo.
-
-```
-~/.claude/agents            ──►  ~/repos/claude-config/agents
-~/.claude/skills/dragon-bg  ──►  ~/repos/claude-config/skills/dragon-bg
-~/.claude/skills/dragon-qa  ──►  ~/repos/claude-config/skills/dragon-qa
-~/.claude/skills/dragon-ux  ──►  ~/repos/claude-config/skills/dragon-ux
-```
-
-Así, cuando editas un agente o cuando un agente registra algo nuevo en su skill (por ejemplo, `dragon-qa` anota un antipatrón en su *Patterns log*), el cambio aparece en `git status` de este repo. Lo revisas, haces commit y push, y las demás computadoras lo reciben con `git pull`.
-
-Las demás skills que tengas en `~/.claude/skills/` no se tocan: solo se enlazan las carpetas que existen en este repo.
+- [Overview](#overview)
+- [The teams](#the-teams)
+  - [Undercrew](#undercrew)
+  - [Brood](#brood)
+  - [Who takes what](#who-takes-what)
+- [How it works](#how-it-works)
+- [Getting started](#getting-started)
+- [Daily workflow](#daily-workflow)
+- [Working with the teams](#working-with-the-teams)
+- [Git conventions](#git-conventions)
+- [Quality gates](#quality-gates)
+- [Adding an agent or a skill](#adding-an-agent-or-a-skill)
+- [Repository layout](#repository-layout)
+- [Uninstall](#uninstall)
 
 ---
 
-## Instalar en una computadora nueva
+## Overview
 
-**Requisitos:** Git, acceso a la cuenta de GitHub `LittlePitza` y Claude Code. El usuario va en la URL (`LittlePitza@`) para que Git use esa cuenta aunque tengas otra activa. La primera vez puede pedirte iniciar sesión en el navegador.
+This repository is the single source of truth for two development teams and the knowledge they share.
 
-**Windows (PowerShell):**
+- **Agents** (`agents/`) are team members. Each one has a role, a personality, a model size and a set of rules.
+- **Skills** (`skills/`) are shared knowledge: project maps, review checklists, design systems and the Git rulebook.
+- **The Foreman** is the main session. It takes every request, routes it to the right team and member, checks what comes back and delivers one consolidated report. Team members never talk to each other; every hand-off goes through the Foreman.
+
+Members report in Mexican Spanish. Code, commits and documentation are always in English.
+
+---
+
+## The teams
+
+### Undercrew
+
+> Workshop people from the pipes and the smog of the Undercity. They fix things with what's at hand and leave them running.
+
+The general-purpose team, for any project except `dragon-bg`.
+
+| Member | Role | Model | Access |
+|---|---|---|---|
+| **Vane** | Architect. Options, trade-offs and phased plans. Never implements. | Opus | Read-only + web |
+| **Rivet** | Developer. Features, endpoints, screens, integrations, refactors. | Sonnet | Full |
+| **Ferret** | Bug hunter. Reproduce, isolate, root cause, minimal fix with proof. | Opus | Full |
+| **Cistern** | Databases. Modelling, SQL, indexes, migrations, transactions. | Opus | Full, never writes to real databases |
+| **Gauge** | Quality. Verdict ✅ / ⚠️ / ❌ and findings 🔴 🟠 🟢. | Opus | Read-only |
+| **Neon** | Frontend and UX/UI. Screens, accessibility, browser checks. | Sonnet | Full |
+| **Deadbolt** | Defensive security. Risk, location and fix; never how to exploit. | Opus | Read-only |
+| **Ledger** | Git. Atomic commits, branches, conflicts, PR descriptions, history. | Sonnet | Full, pushes only with approval |
+| **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Haiku | Full |
+
+### Brood
+
+> The dragon's own. They guard one hoard: `LittlePitza/dragon-bg`, the platform of El Dragón Board Games Grill.
+
+Dedicated to `dragon-bg` (Next.js 16, Prisma 7/MariaDB, Hostinger). They read the `dragon-bg`, `dragon-qa` and `dragon-ux` skills and commit their own work following `git-conventions`.
+
+| Member | Name | Role | Model |
+|---|---|---|---|
+| **dragon** | Dragon | Tech lead. Backend, data, schema, auth, deploys. | Opus |
+| **dragon-ux** | Scale | Frontend, UX/UI, accessibility, Lighthouse. | Opus |
+| **dragon-qa** | Claw | Review and code reduction. Proposes; applies only when asked. | Opus |
+| **dragon-jr** | Hatchling | Copy, translations, typos, one test, running checks. | Sonnet |
+
+### Who takes what
+
+| The task is about… | Team | Member |
+|---|---|---|
+| Anything in `dragon-bg` | Brood | `dragon` routes it inside the team |
+| Planning, architecture, "how should we build this?" | Undercrew | Vane |
+| Building a feature or a screen | Undercrew | Rivet, Neon for the interface |
+| Something broken | Undercrew | Ferret |
+| Queries, schema, migrations, performance of the database | Undercrew | Cistern |
+| Reviewing a change before it ships | Undercrew | Gauge |
+| Security review, hardening | Undercrew | Deadbolt |
+| Commits, branches, conflicts, history, PRs | Undercrew | Ledger |
+| Small mechanical fixes and lookups | Undercrew | Spark |
+
+When the Foreman delegates, it announces the team and the member: *"Undercrew → Vane plans, Rivet builds, Gauge reviews, Ledger commits."*
+
+---
+
+## How it works
+
+Agents and skills are read from `~/.claude/agents/` and `~/.claude/skills/`. The installer does not copy anything: it links those folders to this repository (junctions on Windows, symlinks on macOS and Linux).
+
+```
+~/.claude/agents                  ──►  ~/repos/claude-config/agents
+~/.claude/skills/<each skill>     ──►  ~/repos/claude-config/skills/<each skill>
+```
+
+So every edit, whether you make it or a team member records something new in a skill, shows up in `git status` here. Review it, commit it, push it, and every other machine gets it with `git pull`.
+
+Other folders already in `~/.claude/skills/` are left alone: only the skills that exist in this repository are linked.
+
+---
+
+## Getting started
+
+**Requirements:** Git, access to the `LittlePitza` GitHub account, Node.js (for the validator) and the `claude` CLI.
+
+**Windows (PowerShell)**
 
 ```powershell
 git clone https://LittlePitza@github.com/LittlePitza/claude-config.git "$HOME\repos\claude-config"
 powershell -ExecutionPolicy Bypass -File "$HOME\repos\claude-config\scripts\install.ps1"
 ```
 
-**macOS / Linux:**
+**macOS / Linux**
 
 ```bash
 git clone https://LittlePitza@github.com/LittlePitza/claude-config.git ~/repos/claude-config
 bash ~/repos/claude-config/scripts/install.sh
 ```
 
-Si ya había una carpeta `~/.claude/agents` o una skill con el mismo nombre, el instalador la **mueve** a `~/.claude/backups/claude-config-<fecha>/` antes de enlazar; no borra nada. Se puede correr las veces que quieras.
+The account name in the URL makes Git use `LittlePitza` even when another account is active. The first clone may ask you to sign in through the browser.
 
-**Verifica:** abre una sesión nueva de Claude Code y pide *"¿qué agentes tienes disponibles?"*, o corre `/agents` en la terminal de `claude`.
+The installer:
+1. Moves any existing `~/.claude/agents` folder, or a skill folder with the same name, to `~/.claude/backups/claude-config-<timestamp>/`. Nothing is deleted.
+2. Links the agents folder and each skill.
+3. Enables the commit-message hook for this repository.
 
-> El equipo Dragon espera el repo `dragon-bg` en `~/repos/dragon-bg`. Si en esa computadora está en otro lado, clónalo ahí o ajusta la ruta en `agents/dragon.md` y `skills/dragon-bg/SKILL.md`.
+It is safe to run again: links that are already correct are left as they are. Run it again whenever a new skill is added.
+
+**Verify:** open a new session and run `/agents`, or ask which agents are available.
+
+> The Brood expects `dragon-bg` at `~/repos/dragon-bg`. Clone it there, or adjust the path in `agents/dragon.md` and `skills/dragon-bg/SKILL.md`.
 
 ---
 
-## Flujo diario
+## Daily workflow
 
-| Quiero… | Hago… |
+| I want to… | Command |
 |---|---|
-| Traer los cambios de otra computadora | `git -C ~/repos/claude-config pull` |
-| Ver qué cambió aquí (yo o un agente) | `git -C ~/repos/claude-config status` y `diff` |
-| Compartir un cambio | commit + `git push` desde `~/repos/claude-config` |
-| Agregar un agente o skill nueva | crear el archivo o la carpeta aquí y volver a correr el instalador (las skills nuevas necesitan su enlace) |
+| Get changes made on another machine | `git -C ~/repos/claude-config pull` |
+| See what changed here (by me or a team member) | `git -C ~/repos/claude-config status` and `diff` |
+| Check everything before committing | `node scripts/validate.mjs --commits` |
+| Share a change | commit and `git push` from `~/repos/claude-config` |
+| Pick up a new skill after pulling | run the installer again |
 
-Mensajes de commit con Conventional Commits y el nombre del agente o skill como scope:
-`feat(gauge): ...`, `fix(dragon-bg): ...`, `docs(readme): ...`.
-
-Antes de hacer push, revisa el diff: los agentes pueden escribir en sus skills, y aquí no debe entrar ningún secreto (tokens, contraseñas, `.env`).
+Read the diff before every push: team members can write into their skills, and no secret may ever land here.
 
 ---
 
-## Los equipos
+## Working with the teams
 
-La **sesión principal** de Claude Code es el **Foreman**: recibe tu pedido, reparte el trabajo, verifica lo que regresa cada agente y te entrega un solo resumen. Los agentes no se hablan entre ellos; cuando algo le toca a otro, se lo dicen al Foreman y él hace el pase.
+Ask normally; the Foreman picks the member from each description.
 
-### La Cuadrilla (cualquier proyecto)
+```
+Review PR #18 in dragon-bg                      → Brood · dragon-qa
+Why does the users module crash on save?       → Undercrew · ferret
+```
 
-Equipo general con temática del Undercity de Zaun: gente de taller, de tubería y de humo.
+Name a member when you want someone specific:
 
-| Agente | Rol | Modelo | Edita |
-|---|---|---|---|
-| **vane** | Arquitecta: opciones, trade-offs y planes por fases. No implementa. | Opus | No |
-| **rivet** | Desarrollador: features, endpoints, pantallas, refactors. | Sonnet | Sí |
-| **ferret** | Cazador de bugs: reproduce, aísla, causa raíz, arreglo mínimo con prueba. | Opus | Sí |
-| **cistern** | Bases de datos: modelado, SQL, índices, migraciones, transacciones. | Opus | Sí |
-| **gauge** | Calidad: veredicto ✅ / ⚠️ / ❌ y hallazgos 🔴 🟠 🟢. | Opus | No |
-| **neon** | Frontend y UX/UI: pantallas, accesibilidad, revisión en el navegador. | Sonnet | Sí |
-| **deadbolt** | Seguridad defensiva: riesgo, ubicación y corrección. Nunca cómo explotar. | Opus | No |
-| **spark** | Junior: tareas mecánicas y acotadas; escala lo demás. | Haiku | Sí |
+```
+Have Deadbolt review the login flow before the release.
+```
 
-Si la tarea es del repo `dragon-bg`, la Cuadrilla no la toca y pide pasársela al equipo Dragon.
+Chain work, the way a team thread does:
 
-### Equipo Dragon (solo `LittlePitza/dragon-bg`)
+```
+Vane plans how to harden the permissions, Rivet implements it, Gauge reviews it and Ledger prepares the commits.
+```
 
-Plataforma de El Dragón Board Games Grill (Next.js 16, Prisma 7/MariaDB, Hostinger). Leen las skills `dragon-bg`, `dragon-qa` y `dragon-ux`.
+Run members in parallel:
 
-| Agente | Nombre | Rol | Modelo |
-|---|---|---|---|
-| **dragon** | Dragon | Líder técnico: backend, datos, schema, auth, deploy. | Opus |
-| **dragon-ux** | Scale | Frontend, UX/UI, accesibilidad, Lighthouse. | Opus |
-| **dragon-qa** | Claw | Revisión y reducción de código. Propone; aplica solo si se lo piden. | Opus |
-| **dragon-jr** | Hatchling | Copy, traducciones, typos, un test, correr checks; escala lo demás. | Sonnet |
+```
+Deadbolt reviews the API while Neon reviews the frontend.
+```
 
----
-
-## Cómo usarlos
-
-**Pídelo normal.** El Foreman elige al agente según su descripción:
-> Revisa el PR #18 de dragon-bg → lo toma `dragon-qa`.
-
-**Nombra al agente** cuando quieras a alguien en particular:
-> Que **ferret** investigue por qué truena el módulo de usuarios.
-
-**Encadena** trabajo, como en un chat de equipo:
-> Que **vane** proponga cómo blindar los permisos, **rivet** lo implementa y **gauge** lo revisa.
-
-**En paralelo:**
-> Que **deadbolt** revise la API y **neon** la App al mismo tiempo.
-
-Bueno saber:
-- Cada agente empieza desde cero en cada llamada: sabe lo que dice su archivo, sus skills y lo que el Foreman le explica en la tarea.
-- Los reportes llegan al Foreman, que te los resume. Si quieres el reporte completo: *"pásame tal cual lo que dijo gauge"*.
-- Ninguno hace push, merge ni deploy, ni toca producción o bases reales, sin que tú lo pidas.
+Good to know:
+- Each member starts fresh on every task: it knows its own file, its skills and what the Foreman tells it.
+- Reports go to the Foreman, which summarizes them. Ask for the full report when you want it word for word.
+- Nobody pushes, merges, deploys or touches production or real databases without your explicit approval.
 
 ---
 
-## Reglas comunes de todos los agentes
+## Git conventions
 
-- Hablan en español de México, de tú, como colegas, con criterio propio.
-- Código, identificadores, comentarios y commits en inglés (o en el idioma del proyecto); textos de interfaz en español.
-- Verifican en vez de suponer; nunca inventan resultados. Lo que no corrieron lo reportan como "no ejecutado".
-- Sin rastros de IA en los repos de trabajo: nada de `Co-Authored-By`, menciones de IA ni archivos de agentes.
-- Nunca muestran ni piden secretos.
-- Seguridad: nombran el riesgo, dónde está y cómo se corrige; nunca cómo explotarlo.
+The full rulebook lives in [`skills/git-conventions/SKILL.md`](skills/git-conventions/SKILL.md) and applies to every repository the teams touch. Ledger owns it. The short version:
+
+- **The repository's own convention wins.** The defaults below apply only where none exists.
+- **Branches:** `<type>/<short-kebab-summary>` from a freshly fetched base; never commit straight to `main`.
+- **Commits:** [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): subject`, imperative, 72 characters max, one logical change per commit.
+- **Staging:** read the diff, stage explicit paths, never stage secrets or noise.
+- **History:** no force-push to shared branches, no skipped hooks; fix pushed mistakes with `git revert`.
+- **Pushing:** only with explicit approval, every time.
+- **No attribution trailers** and no "generated with" lines, anywhere.
+
+In this repository the scope is the agent or skill being changed: `feat(ledger): ...`, `fix(dragon-bg): ...`, `docs(readme): ...`.
 
 ---
 
-## Crear un agente nuevo
+## Quality gates
 
-Un archivo en `agents/<nombre>.md`:
+| Gate | Where | What it checks |
+|---|---|---|
+| Commit-message hook | `.githooks/commit-msg`, enabled by the installer | Conventional Commits format, 72-character subject, no attribution trailers |
+| Validator | `scripts/validate.mjs` | Agent and skill frontmatter: name matches the file, unique names, valid model and colour, non-empty description and body; commit history with `--commits` |
+| CI | `.github/workflows/ci.yml` | Runs the validator over the whole history and a secret scan on every push and pull request |
+| Dependency updates | `.github/dependabot.yml` | Monthly updates for the actions used in CI |
+| Review | `.github/CODEOWNERS`, `.github/pull_request_template.md` | Owner review and a checklist on every pull request |
+| Consistency | `.editorconfig`, `.gitattributes` | UTF-8, LF line endings (CRLF for PowerShell), final newline |
+| History | `CHANGELOG.md` | Every notable change, in [Keep a Changelog](https://keepachangelog.com) format |
+
+---
+
+## Adding an agent or a skill
+
+**Agent:** create `agents/<name>.md`.
 
 ```markdown
 ---
-name: nombre-en-minusculas
-description: Qué hace y cuándo usarlo. El Foreman decide a quién delegar leyendo esto.
-tools: Read, Grep, Glob, Bash   # opcional; si se omite, tiene todas las herramientas
-model: sonnet                   # haiku | sonnet | opus | inherit
-color: blue
+name: lowercase-name               # must match the file name
+description: What it does and when to use it. The Foreman routes work by reading this.
+tools: Read, Grep, Glob, Bash      # optional; omit for full access, limit it for read-only roles
+model: sonnet                      # haiku | sonnet | opus | inherit
+color: blue                        # red | blue | green | yellow | purple | orange | pink | cyan
 ---
-Personalidad, especialidad, cómo trabaja, con quién escala y formato de entrega.
+Identity, craft, rules, who it hands work to, and the report format.
 ```
 
-Para que sea de solo lectura, limita `tools`. Para compartirlo, haz commit y push; en las demás computadoras basta `git pull`.
+Give it a team: the Undercrew shared block (or the Brood one), so it knows how hand-offs, Git and secrets work.
+
+**Skill:** create `skills/<name>/SKILL.md` with `name` (matching the folder) and `description` in the frontmatter, then run the installer again to link it.
+
+Then validate, add a `CHANGELOG.md` entry under `Unreleased`, and commit following [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-## Desinstalar
+## Repository layout
 
-Quita solo los enlaces; el repo y tus respaldos quedan intactos. No uses `Remove-Item -Recurse` sobre un enlace: en algunas versiones de PowerShell borra el contenido del repo.
+```
+claude-config/
+├── agents/                   team members, one file each
+│   ├── vane.md  rivet.md  ferret.md  cistern.md  gauge.md
+│   ├── neon.md  deadbolt.md  ledger.md  spark.md          Undercrew
+│   └── dragon.md  dragon-ux.md  dragon-qa.md  dragon-jr.md Brood
+├── skills/
+│   ├── git-conventions/      the Git rulebook for every repository
+│   ├── dragon-bg/            map, rules and pitfalls of dragon-bg
+│   ├── dragon-qa/            review checklist, severity scale, reduction playbook
+│   └── dragon-ux/            design systems, accessibility, local testing
+├── scripts/
+│   ├── install.ps1           Windows installer
+│   ├── install.sh            macOS / Linux installer
+│   └── validate.mjs          repository validator
+├── .githooks/commit-msg      commit-message rules
+├── .github/                  CI, Dependabot, CODEOWNERS, PR template
+├── CHANGELOG.md
+└── CONTRIBUTING.md
+```
+
+---
+
+## Uninstall
+
+Remove only the links; the repository and your backups stay intact. Never use a recursive delete on a link: on some PowerShell versions it deletes the repository's contents.
+
+**Windows**
 
 ```powershell
 (Get-Item "$HOME\.claude\agents").Delete()
 Get-ChildItem "$HOME\repos\claude-config\skills" -Directory | ForEach-Object { (Get-Item "$HOME\.claude\skills\$($_.Name)").Delete() }
 ```
 
-En macOS / Linux: `rm ~/.claude/agents ~/.claude/skills/dragon-*` (sin `/` al final, para borrar el enlace y no su contenido).
+**macOS / Linux**
+
+```bash
+rm ~/.claude/agents
+for d in ~/repos/claude-config/skills/*/; do rm ~/.claude/skills/"$(basename "$d")"; done
+```
 
 ---
 
-## Origen
-
-Los agentes nacieron como conversión de mis bots de Hermes (equipo Olimpo y equipo Dragon). Las skills de Dragon se copiaron de ahí y desde entonces evolucionan por separado: lo que se aprenda aquí no se sincroniza con Hermes.
+<div align="center">
+<sub>Private repository. All rights reserved.</sub>
+</div>
