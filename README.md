@@ -53,7 +53,7 @@ The general-purpose team, for any project except `dragon-bg`.
 
 | Member | Role | Model | Access |
 |---|---|---|---|
-| **Vane** | Architect. Options, trade-offs and phased plans. Never implements. | Opus | Read-only + web |
+| **Vane** | Architect and dispatcher. Options, trade-offs and phased plans; picks the member, model and effort for each step to save tokens. Never implements. | Opus | Read-only + web |
 | **Rivet** | Developer. Features, endpoints, screens, integrations, refactors. | Sonnet | Full |
 | **Ferret** | Bug hunter. Reproduce, isolate, root cause, minimal fix with proof. | Opus | Full |
 | **Cistern** | Databases. Modelling, SQL, indexes, migrations, transactions. | Opus | Full, never writes to real databases |
