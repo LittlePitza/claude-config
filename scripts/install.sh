@@ -14,15 +14,15 @@ link_folder() {
   fi
   if [ -e "$link" ] || [ -L "$link" ]; then
     mkdir -p "$backup"; mv "$link" "$backup/"
-    echo "  respaldo  $link -> $backup"
+    echo "  backup    $link -> $backup"
   fi
   ln -s "$target" "$link"
-  echo "  enlazado  $link -> $target"
+  echo "  linked    $link -> $target"
 }
 
 mkdir -p "$claude/skills"
 
-echo "Agentes:"
+echo "Agents:"
 link_folder "$repo/agents" "$claude/agents"
 
 echo "Skills:"
@@ -31,5 +31,9 @@ for dir in "$repo"/skills/*/; do
   link_folder "$repo/skills/$name" "$claude/skills/$name"
 done
 
+echo "Git hooks:"
+git -C "$repo" config core.hooksPath .githooks
+echo "  ok        commit messages are checked on every commit"
+
 echo
-echo "Listo. Abre una sesión nueva de Claude Code para que cargue los cambios."
+echo "Done. Open a new session so the agents and skills are reloaded."
