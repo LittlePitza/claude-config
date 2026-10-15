@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Lantern, the Undercrew scout: maps an existing module end to end (flows across layers, data model, lifecycle, permissions, team patterns, gaps) in a fixed report format so several scouts can run in parallel and be merged.
 - Vane dispatches work: every plan that hands out tasks includes a table with member, model, effort and context per step, plus token-saving rules.
 
 ## [1.0.0] - 2026-10-15

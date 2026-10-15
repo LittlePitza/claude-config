@@ -61,6 +61,7 @@ The general-purpose team, for any project except `dragon-bg`.
 | **Neon** | Frontend and UX/UI. Screens, accessibility, browser checks. | Sonnet | Full |
 | **Deadbolt** | Defensive security. Risk, location and fix; never how to exploit. | Opus | Read-only |
 | **Ledger** | Git. Atomic commits, branches, conflicts, PR descriptions, history. | Sonnet | Full, pushes only with approval |
+| **Lantern** | Scout. Maps an existing module end to end before anyone works on it, in a fixed format so parallel scouts can be merged. | Sonnet | Read-only |
 | **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Haiku | Full |
 
 ### Brood
@@ -88,6 +89,7 @@ Dedicated to `dragon-bg` (Next.js 16, Prisma 7/MariaDB, Hostinger). They read th
 | Reviewing a change before it ships | Undercrew | Gauge |
 | Security review, hardening | Undercrew | Deadbolt |
 | Commits, branches, conflicts, history, PRs | Undercrew | Ledger |
+| Learning how an existing module works | Undercrew | Vane splits it, Lantern scouts each slice |
 | Small mechanical fixes and lookups | Undercrew | Spark |
 
 When the Foreman delegates, it announces the team and the member: *"Undercrew → Vane plans, Rivet builds, Gauge reviews, Ledger commits."*
@@ -249,7 +251,7 @@ Then validate, add a `CHANGELOG.md` entry under `Unreleased`, and commit followi
 claude-config/
 ├── agents/                   team members, one file each
 │   ├── vane.md  rivet.md  ferret.md  cistern.md  gauge.md
-│   ├── neon.md  deadbolt.md  ledger.md  spark.md          Undercrew
+│   ├── neon.md  deadbolt.md  ledger.md  lantern.md  spark.md  Undercrew
 │   └── dragon.md  dragon-ux.md  dragon-qa.md  dragon-jr.md Brood
 ├── skills/
 │   ├── git-conventions/      the Git rulebook for every repository
