@@ -133,11 +133,11 @@ CI order: lint → prisma generate → typecheck → unit → migrate deploy →
 4. Messages in both `messages/es` and `messages/en`.
 5. Update `docs/development.md` (or the phase doc) in the same PR — the docs describe built behavior precisely.
 6. `pnpm lint && pnpm typecheck && pnpm test` (+ integration when Docker is up). Report real output.
-7. Commit Conventional, open PR with `GH_TOKEN=$(gh auth token -u LittlePitza) gh pr create`. Never push to `main` without being asked.
+7. Commit following `~/.claude/skills/git-conventions/SKILL.md` (Conventional Commits, scope = module), open PR with `GH_TOKEN=$(gh auth token -u LittlePitza) gh pr create`. Never push to `main` without being asked.
 
 ## 9. Team and worktrees
 
-Four Claude Code subagents (`~/.claude/agents/dragon*.md`) share this repo. The main session (the **Foreman**) hands out the work, checks what comes back and reports to the user:
+The **Brood**, four agents (`~/.claude/agents/dragon*.md`), shares this repo. The main session (the **Foreman**) hands out the work, checks what comes back and reports to the user:
 
 | Subagent | Model | Owns |
 |---|---|---|
@@ -150,7 +150,7 @@ Subagents can't message each other. Seniors: when a piece is mechanical or low-r
 
 When you learn something new and stable about the repo, edit the matching skill file (`~/.claude/skills/dragon-bg/SKILL.md`, `dragon-ux/SKILL.md`, `dragon-qa/SKILL.md`).
 
-The main clone `~/repos/dragon-bg` stays on `main` and is for reading. To edit, each bot uses its own worktree so branches never collide:
+The main clone `~/repos/dragon-bg` stays on `main` and is for reading. To edit, each agent uses its own worktree so branches never collide:
 
 ```bash
 cd ~/repos/dragon-bg && git fetch
