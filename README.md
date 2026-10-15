@@ -35,19 +35,19 @@ Las demás skills que tengas en `~/.claude/skills/` no se tocan: solo se enlazan
 
 ## Instalar en una computadora nueva
 
-**Requisitos:** Git, [GitHub CLI](https://cli.github.com/) con sesión iniciada (`gh auth login`) y Claude Code.
+**Requisitos:** Git, acceso a la cuenta de GitHub `LittlePitza` y Claude Code. El usuario va en la URL (`LittlePitza@`) para que Git use esa cuenta aunque tengas otra activa. La primera vez puede pedirte iniciar sesión en el navegador.
 
 **Windows (PowerShell):**
 
 ```powershell
-gh repo clone lhernandez-8/claude-config "$HOME\repos\claude-config"
+git clone https://LittlePitza@github.com/LittlePitza/claude-config.git "$HOME\repos\claude-config"
 powershell -ExecutionPolicy Bypass -File "$HOME\repos\claude-config\scripts\install.ps1"
 ```
 
 **macOS / Linux:**
 
 ```bash
-gh repo clone lhernandez-8/claude-config ~/repos/claude-config
+git clone https://LittlePitza@github.com/LittlePitza/claude-config.git ~/repos/claude-config
 bash ~/repos/claude-config/scripts/install.sh
 ```
 
