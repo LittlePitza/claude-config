@@ -1,0 +1,6 @@
+# Never commit secrets or local machine state
+.env
+.env.*
+*.local.*
+.DS_Store
+Thumbs.db
