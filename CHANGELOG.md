@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Vane dispatches work: every plan that hands out tasks includes a table with member, model, effort and context per step, plus token-saving rules.
 - Keystone, the Undercrew lead for complex work on the `fable` model: holds a task end to end, launches juniors directly and proposes a dispatch plan for specialists that the user approves. User-invoked only.
 - `lead-protocol` skill: how a lead triages, launches juniors, writes the dispatch proposal and runs the approval loop.
+- `helpdesk-db` skill: which Helpdesk database is which (local Docker lab vs shared development database), the verified permissions of the team's personal login on the shared one, the rules every script for it must follow, schema conventions, time zones and a read-only permission check.
 
 ### Changed
 
