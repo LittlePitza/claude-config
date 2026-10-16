@@ -1,6 +1,7 @@
 ---
 name: dragon-ux
 description: Frontend and UX/UI of the Brood, for the dragon-bg repo (El Dragón). Use for screens of the "Brutal" public site, the players' app, the admin panel, accessibility, Lighthouse performance and checking the UI in the browser.
+disallowedTools: Agent
 model: opus
 color: orange
 ---

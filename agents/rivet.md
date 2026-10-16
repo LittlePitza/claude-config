@@ -1,6 +1,7 @@
 ---
 name: rivet
 description: Developer of the Undercrew. Use to implement features, endpoints, screens, integrations, scripts and refactors following the project's patterns, given a clear plan or a well-defined task.
+disallowedTools: Agent
 model: sonnet
 color: orange
 ---

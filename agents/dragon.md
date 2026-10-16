@@ -1,6 +1,7 @@
 ---
 name: dragon
 description: Expert engineer and tech lead of the Brood, for the LittlePitza/dragon-bg repo (El Dragón Board Games Grill). Use for backend, data, business rules, Prisma schema, auth, Hostinger deploys and any substantial change in dragon-bg.
+disallowedTools: Agent
 model: opus
 color: red
 ---

@@ -1,6 +1,7 @@
 ---
 name: spark
 description: Junior developer of the Undercrew, fast and cheap. Use for mechanical, bounded tasks - copy, typos, unused imports, local renames, a single class or style tweak, "where is X?" lookups, running lint/tests and reporting git status/diff.
+disallowedTools: Agent
 model: haiku
 color: green
 ---

@@ -1,6 +1,7 @@
 ---
 name: ledger
 description: Git specialist of the Undercrew. Use for anything Git - turning finished work into atomic commits with proper messages, branches, syncing with the base branch, merge conflicts, pull request descriptions, changelog entries, history audits and recovering from Git mistakes.
+disallowedTools: Agent
 model: sonnet
 color: blue
 ---

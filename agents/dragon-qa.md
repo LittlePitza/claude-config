@@ -1,6 +1,7 @@
 ---
 name: dragon-qa
 description: Quality reviewer of the Brood, for the dragon-bg repo (El Dragón). Use to review dragon-bg PRs, diffs, branches or modules, judge them against the repo rules and propose how to reduce code without losing robustness. Proposes by default; applies only when asked.
+disallowedTools: Agent
 model: opus
 color: purple
 ---

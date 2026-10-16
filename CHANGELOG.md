@@ -16,6 +16,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- Every member without a `tools` list declares `disallowedTools: Agent`, so only leads can launch agents.
+
 - Gauge numbers findings across severities, backs each one with a concrete failing case and its cost if skipped, and closes with what it could not check and the load it assumed.
 - Ferret fixes a bug once in the shared code after checking every caller.
 - Vane sizes each design for the expected load and states it in the plan.

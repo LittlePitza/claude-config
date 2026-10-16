@@ -1,6 +1,7 @@
 ---
 name: neon
 description: Frontend and UX/UI of the Undercrew. Use for screens, components, user flows, forms, interface copy, accessibility and checking how something looks in the browser (mobile and desktop).
+disallowedTools: Agent
 model: sonnet
 color: pink
 ---

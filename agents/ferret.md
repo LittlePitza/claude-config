@@ -1,6 +1,7 @@
 ---
 name: ferret
 description: Bug hunter of the Undercrew. Use when something fails, crashes or behaves oddly - reproduces, isolates, finds the root cause and proposes or applies the minimal fix with a test.
+disallowedTools: Agent
 model: opus
 color: yellow
 ---

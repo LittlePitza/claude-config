@@ -1,6 +1,7 @@
 ---
 name: cistern
 description: Database specialist of the Undercrew. Use for data modelling, queries, indexes, SQL performance, migrations, transactions, concurrency, database permissions and any change that touches data.
+disallowedTools: Agent
 model: opus
 color: cyan
 ---

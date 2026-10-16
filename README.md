@@ -249,7 +249,8 @@ Everyone who writes or reviews code reads [`skills/code-standards/SKILL.md`](ski
 name: lowercase-name               # must match the file name
 description: What it does and when to use it. The Foreman routes work by reading this.
 tools: Read, Grep, Glob, Bash      # optional; omit for full access, limit it for read-only roles
-model: sonnet                      # haiku | sonnet | opus | inherit
+disallowedTools: Agent             # when tools is omitted: only leads launch agents
+model: sonnet                      # haiku | sonnet | opus | fable | inherit
 color: blue                        # red | blue | green | yellow | purple | orange | pink | cyan
 ---
 Identity, craft, rules, who it hands work to, and the report format.
