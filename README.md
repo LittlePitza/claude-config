@@ -24,6 +24,7 @@ Every machine reads from here. Every change lands here.
 - [Daily workflow](#daily-workflow)
 - [Working with the teams](#working-with-the-teams)
 - [Git conventions](#git-conventions)
+- [Code standards](#code-standards)
 - [Quality gates](#quality-gates)
 - [Adding an agent or a skill](#adding-an-agent-or-a-skill)
 - [Repository layout](#repository-layout)
@@ -37,7 +38,7 @@ This repository is the single source of truth for two development teams and the 
 
 - **Agents** (`agents/`) are team members. Each one has a role, a personality, a model size and a set of rules.
 - **Skills** (`skills/`) are shared knowledge: project maps, review checklists, design systems and the Git rulebook.
-- **The Foreman** is the main session. It takes every request, routes it to the right team and member, checks what comes back and delivers one consolidated report. Team members never talk to each other; every hand-off goes through the Foreman.
+- **The Foreman** is the main session. It takes every request, routes it to the right team and member, checks what comes back and delivers one consolidated report. Team members never talk to each other; every hand-off goes through the Foreman. The one exception: the leads (Keystone, Xenon) launch the juniors (Spark, Lantern) directly.
 
 Members report in Mexican Spanish. Code, commits and documentation are always in English.
 
@@ -53,15 +54,21 @@ The general-purpose team, for any project except `dragon-bg`.
 
 | Member | Role | Model | Access |
 |---|---|---|---|
+| **Keystone** | Lead for complex work: holds the task end to end, decides, launches juniors directly and proposes a dispatch plan for specialists that the user approves. **User-invoked only**. | Fable | Read-only + web, launches juniors only |
 | **Vane** | Architect and dispatcher. Options, trade-offs and phased plans; picks the member, model and effort for each step to save tokens. Never implements. | Opus | Read-only + web |
 | **Rivet** | Developer. Features, endpoints, screens, integrations, refactors. | Sonnet | Full |
 | **Ferret** | Bug hunter. Reproduce, isolate, root cause, minimal fix with proof. | Opus | Full |
 | **Cistern** | Databases. Modelling, SQL, indexes, migrations, transactions. | Opus | Full, never writes to real databases |
 | **Gauge** | Quality. Verdict ✅ / ⚠️ / ❌ and findings 🔴 🟠 🟢. | Opus | Read-only |
 | **Neon** | Frontend and UX/UI. Screens, accessibility, browser checks. | Sonnet | Full |
+| **Xenon** | Design lead and UX/UI expert on the strongest model: triages, designs and reviews; Neon builds from its handoff once the user approves. **User-invoked only**. | Fable | Full, launches juniors only |
 | **Deadbolt** | Defensive security. Risk, location and fix; never how to exploit. | Opus | Read-only |
 | **Ledger** | Git. Atomic commits, branches, conflicts, PR descriptions, history. | Sonnet | Full, pushes only with approval |
-| **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Haiku | Full |
+| **Lantern** | Scout. Maps an existing module end to end before anyone works on it, in a fixed format so parallel scouts can be merged. | Sonnet | Read-only |
+| **Chalk** | Teacher. Keeps a learning logbook while the work happens: what changed, why, how it works, exercises. | Sonnet | Writes only the logbook, outside repos |
+| **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Sonnet | Full |
+
+**Leads and juniors.** Keystone and Xenon are leads: only the user invokes them, and they follow the `lead-protocol` skill. They launch the juniors (Spark, Lantern) themselves; a hook in their definition blocks any other launch. Every other member reaches the work through a dispatch plan the user approves and the Foreman launches. No other member can launch agents (`disallowedTools: Agent`).
 
 ### Brood
 
@@ -81,13 +88,17 @@ Dedicated to `dragon-bg` (Next.js 16, Prisma 7/MariaDB, Hostinger). They read th
 | The task is about… | Team | Member |
 |---|---|---|
 | Anything in `dragon-bg` | Brood | `dragon` routes it inside the team |
+| Complex work across modules or repositories, when the user asks for it | Undercrew | Keystone leads, the user approves each round |
 | Planning, architecture, "how should we build this?" | Undercrew | Vane |
 | Building a feature or a screen | Undercrew | Rivet, Neon for the interface |
+| A screen or flow that must be exceptional, when the user asks for it | Undercrew | Xenon designs and reviews, Neon builds |
 | Something broken | Undercrew | Ferret |
 | Queries, schema, migrations, performance of the database | Undercrew | Cistern |
 | Reviewing a change before it ships | Undercrew | Gauge |
 | Security review, hardening | Undercrew | Deadbolt |
 | Commits, branches, conflicts, history, PRs | Undercrew | Ledger |
+| Learning how an existing module works | Undercrew | Vane splits it, Lantern scouts each slice |
+| Learning from the work as it happens | Undercrew | Chalk, after each finished step |
 | Small mechanical fixes and lookups | Undercrew | Spark |
 
 When the Foreman delegates, it announces the team and the member: *"Undercrew → Vane plans, Rivet builds, Gauge reviews, Ledger commits."*
@@ -206,6 +217,19 @@ In this repository the scope is the agent or skill being changed: `feat(ledger):
 
 ---
 
+## Code standards
+
+Everyone who writes or reviews code reads [`skills/code-standards/SKILL.md`](skills/code-standards/SKILL.md), so the whole crew builds the same way. Rivet, Neon, Xenon, Ferret, Cistern and Spark follow it; Gauge reviews against it; Vane plans with it; Chalk teaches it; Lantern reports where a house differs from it. The Brood uses it as a baseline under the `dragon-bg` skills. The short version:
+
+- **Precedence:** the repository's own rules, then the closest sibling module, then these defaults.
+- **Clean code:** one job per file and function, no magic values, guard clauses, no duplication, comments that say why.
+- **Frontend:** `index.js` composes, hooks hold data and actions, pure helpers in `utils/`, page styles where the house keeps them, shared components untouched, every state designed.
+- **Backend:** routes → controller → model, new features in their own files, allowlisted input, permission and access per action, guarded writes in transactions, parameters only.
+- **Diffs:** minimal, no whole-file reformatting, line endings preserved, no noise.
+- **Done** means the definition-of-done checklist passes, including a real failure-path check.
+
+---
+
 ## Quality gates
 
 | Gate | Where | What it checks |
@@ -229,7 +253,8 @@ In this repository the scope is the agent or skill being changed: `feat(ledger):
 name: lowercase-name               # must match the file name
 description: What it does and when to use it. The Foreman routes work by reading this.
 tools: Read, Grep, Glob, Bash      # optional; omit for full access, limit it for read-only roles
-model: sonnet                      # haiku | sonnet | opus | inherit
+disallowedTools: Agent             # when tools is omitted: only leads launch agents
+model: sonnet                      # haiku | sonnet | opus | fable | inherit
 color: blue                        # red | blue | green | yellow | purple | orange | pink | cyan
 ---
 Identity, craft, rules, who it hands work to, and the report format.
@@ -248,11 +273,13 @@ Then validate, add a `CHANGELOG.md` entry under `Unreleased`, and commit followi
 ```
 claude-config/
 ├── agents/                   team members, one file each
-│   ├── vane.md  rivet.md  ferret.md  cistern.md  gauge.md
-│   ├── neon.md  deadbolt.md  ledger.md  spark.md          Undercrew
+│   ├── keystone.md  vane.md  rivet.md  ferret.md  cistern.md  gauge.md
+│   ├── neon.md  xenon.md  deadbolt.md  ledger.md  lantern.md  chalk.md  spark.md  Undercrew
 │   └── dragon.md  dragon-ux.md  dragon-qa.md  dragon-jr.md Brood
 ├── skills/
 │   ├── git-conventions/      the Git rulebook for every repository
+│   ├── code-standards/       how every member writes and reviews code
+│   ├── lead-protocol/        how a lead triages, dispatches and gets approval
 │   ├── dragon-bg/            map, rules and pitfalls of dragon-bg
 │   ├── dragon-qa/            review checklist, severity scale, reduction playbook
 │   └── dragon-ux/            design systems, accessibility, local testing
