@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- Xenon follows `lead-protocol`: launches juniors directly and proposes its builders, with the model for each, for the user to approve.
 - Spark runs on `sonnet` and, with Lantern, forms the junior tier that leads may launch directly; a hook in each lead allows only those two.
 - Every member without a `tools` list declares `disallowedTools: Agent`, so only leads can launch agents.
 

@@ -61,7 +61,7 @@ The general-purpose team, for any project except `dragon-bg`.
 | **Cistern** | Databases. Modelling, SQL, indexes, migrations, transactions. | Opus | Full, never writes to real databases |
 | **Gauge** | Quality. Verdict ✅ / ⚠️ / ❌ and findings 🔴 🟠 🟢. | Opus | Read-only |
 | **Neon** | Frontend and UX/UI. Screens, accessibility, browser checks. | Sonnet | Full |
-| **Xenon** | Design lead and UX/UI expert on the strongest model: triages, designs and reviews; Neon builds from its handoff. **User-invoked only**. | Fable | Full |
+| **Xenon** | Design lead and UX/UI expert on the strongest model: triages, designs and reviews; Neon builds from its handoff once the user approves. **User-invoked only**. | Fable | Full, launches juniors only |
 | **Deadbolt** | Defensive security. Risk, location and fix; never how to exploit. | Opus | Read-only |
 | **Ledger** | Git. Atomic commits, branches, conflicts, PR descriptions, history. | Sonnet | Full, pushes only with approval |
 | **Lantern** | Scout. Maps an existing module end to end before anyone works on it, in a fixed format so parallel scouts can be merged. | Sonnet | Read-only |
