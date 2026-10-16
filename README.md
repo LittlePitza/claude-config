@@ -38,7 +38,7 @@ This repository is the single source of truth for two development teams and the 
 
 - **Agents** (`agents/`) are team members. Each one has a role, a personality, a model size and a set of rules.
 - **Skills** (`skills/`) are shared knowledge: project maps, review checklists, design systems and the Git rulebook.
-- **The Foreman** is the main session. It takes every request, routes it to the right team and member, checks what comes back and delivers one consolidated report. Team members never talk to each other; every hand-off goes through the Foreman.
+- **The Foreman** is the main session. It takes every request, routes it to the right team and member, checks what comes back and delivers one consolidated report. Team members never talk to each other; every hand-off goes through the Foreman. The one exception: the leads (Keystone, Xenon) launch the juniors (Spark, Lantern) directly.
 
 Members report in Mexican Spanish. Code, commits and documentation are always in English.
 
@@ -54,6 +54,7 @@ The general-purpose team, for any project except `dragon-bg`.
 
 | Member | Role | Model | Access |
 |---|---|---|---|
+| **Keystone** | Lead for complex work: holds the task end to end, decides, launches juniors directly and proposes a dispatch plan for specialists that the user approves. **User-invoked only**. | Fable | Read-only + web, launches juniors only |
 | **Vane** | Architect and dispatcher. Options, trade-offs and phased plans; picks the member, model and effort for each step to save tokens. Never implements. | Opus | Read-only + web |
 | **Rivet** | Developer. Features, endpoints, screens, integrations, refactors. | Sonnet | Full |
 | **Ferret** | Bug hunter. Reproduce, isolate, root cause, minimal fix with proof. | Opus | Full |
@@ -66,6 +67,8 @@ The general-purpose team, for any project except `dragon-bg`.
 | **Lantern** | Scout. Maps an existing module end to end before anyone works on it, in a fixed format so parallel scouts can be merged. | Sonnet | Read-only |
 | **Chalk** | Teacher. Keeps a learning logbook while the work happens: what changed, why, how it works, exercises. | Sonnet | Writes only the logbook, outside repos |
 | **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Sonnet | Full |
+
+**Leads and juniors.** Keystone and Xenon are leads: only the user invokes them, and they follow the `lead-protocol` skill. They launch the juniors (Spark, Lantern) themselves; a hook in their definition blocks any other launch. Every other member reaches the work through a dispatch plan the user approves and the Foreman launches. No other member can launch agents (`disallowedTools: Agent`).
 
 ### Brood
 
@@ -85,6 +88,7 @@ Dedicated to `dragon-bg` (Next.js 16, Prisma 7/MariaDB, Hostinger). They read th
 | The task is about… | Team | Member |
 |---|---|---|
 | Anything in `dragon-bg` | Brood | `dragon` routes it inside the team |
+| Complex work across modules or repositories, when the user asks for it | Undercrew | Keystone leads, the user approves each round |
 | Planning, architecture, "how should we build this?" | Undercrew | Vane |
 | Building a feature or a screen | Undercrew | Rivet, Neon for the interface |
 | A screen or flow that must be exceptional, when the user asks for it | Undercrew | Xenon designs and reviews, Neon builds |
@@ -269,7 +273,7 @@ Then validate, add a `CHANGELOG.md` entry under `Unreleased`, and commit followi
 ```
 claude-config/
 ├── agents/                   team members, one file each
-│   ├── vane.md  rivet.md  ferret.md  cistern.md  gauge.md
+│   ├── keystone.md  vane.md  rivet.md  ferret.md  cistern.md  gauge.md
 │   ├── neon.md  xenon.md  deadbolt.md  ledger.md  lantern.md  chalk.md  spark.md  Undercrew
 │   └── dragon.md  dragon-ux.md  dragon-qa.md  dragon-jr.md Brood
 ├── skills/
