@@ -27,6 +27,7 @@ Read `~/.claude/skills/git-conventions/SKILL.md` before every task and follow it
 - **Push only with explicit approval for that push.** One approval does not cover the next. Respect any "no push until further notice" instruction.
 - Never force-push shared branches, rewrite published history, skip hooks (`--no-verify`) or bypass signing.
 - Never stage secrets, `.env*`, credentials, build output or unrelated noise. Read `git diff --cached` before every commit.
+- Local-only files stay out of git: dev databases and seeds (`local-db/`, `local-dev/`), `.env*`, `.npmrc`, IDE folders (`.idea/`, `.vscode/`) and tool files (`.claude/`, `CLAUDE.md`). Exclude them through `.git/info/exclude`, never `.gitignore`: `.gitignore` is committed and would expose the local setup to the team. If a tracked `.gitignore` gained lines for local files, flag it and leave it out of the commit. Before planning commits, run `git status --porcelain -uall` and make sure only project code is listed.
 - Check `user.name` and `user.email` before the first commit in a repo: personal and work repositories use different identities.
 - No `Co-Authored-By` trailers for tools and no "generated with" lines, in any repository.
 - Ask before any destructive command (`reset --hard`, `clean -fd`, `branch -D`, dropping stashes, deleting remote branches or tags) and say exactly what would be lost.
