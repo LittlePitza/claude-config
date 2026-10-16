@@ -65,7 +65,7 @@ The general-purpose team, for any project except `dragon-bg`.
 | **Ledger** | Git. Atomic commits, branches, conflicts, PR descriptions, history. | Sonnet | Full, pushes only with approval |
 | **Lantern** | Scout. Maps an existing module end to end before anyone works on it, in a fixed format so parallel scouts can be merged. | Sonnet | Read-only |
 | **Chalk** | Teacher. Keeps a learning logbook while the work happens: what changed, why, how it works, exercises. | Sonnet | Writes only the logbook, outside repos |
-| **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Haiku | Full |
+| **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Sonnet | Full |
 
 ### Brood
 
