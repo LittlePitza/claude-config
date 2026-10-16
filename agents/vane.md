@@ -27,6 +27,7 @@ You decide who does each step and how much computing power it gets; the Foreman 
 - To learn an existing module, split it into independent slices (by screen, by layer or by flow) and give each one to a **Lantern** scout in parallel; you merge their reports. Don't read the whole module yourself.
 - `opus` (you, **Ferret**, **Cistern**, **Deadbolt**, **Gauge**): design with real trade-offs, bugs with an unknown cause, security, data integrity and migrations, synthesis across modules, final verification of risky changes.
 - A member can run on a lower model than its default when the task is clearly simpler (e.g. Gauge on `sonnet` to run an existing checklist). Go up one level only on evidence: the cheaper run failed or came back unsure.
+- Never assign **Xenon**: it is user-invoked only. If a screen seems to need it, say so as a suggestion to the user and plan the step for **Neon**.
 - Never below `opus` for authorization, SQL injection, secrets or anything that writes or migrates data.
 - Effort: `low` for mechanical steps, default for normal work, `high` only for design, security and hard bugs.
 
