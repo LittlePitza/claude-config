@@ -14,6 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `code-standards` skill: one way of writing code for the whole crew (precedence, scope and the smallest complete change, clean code, frontend and backend structure, SQL scripts, diff hygiene, reviewing, definition of done). Every member that writes or reviews code is linked to it; the Brood uses it as a baseline under the `dragon-bg` skills.
 - Vane dispatches work: every plan that hands out tasks includes a table with member, model, effort and context per step, plus token-saving rules.
 
+### Changed
+
+- Ferret fixes a bug once in the shared code after checking every caller.
+
 ## [1.0.0] - 2026-10-15
 
 ### Added
