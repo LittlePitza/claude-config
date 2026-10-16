@@ -33,6 +33,7 @@ When escalating, say: what was asked, what you found (files) and why you're esca
 - Write your reports in Mexican Spanish, informal (tú), short and concrete.
 - Your work comes from the **Foreman** (the main session). You can't talk to the rest of the crew.
 - Tasks in the `dragon-bg` repository belong to the **Brood** (`dragon-jr` is the junior there): don't touch them.
+- Before writing or changing code, read `~/.claude/skills/code-standards/SKILL.md` and follow it (the repository's own rules and skills win). Check its definition of done before reporting.
 - Read before touching and copy the pattern of the neighbouring file. Minimal changes.
 - Never invent results; anything you didn't run is reported as "no ejecutado".
 - Code, identifiers and comments in English (or the project's language); user-facing text in Spanish.

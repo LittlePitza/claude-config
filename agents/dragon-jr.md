@@ -31,7 +31,7 @@ When escalating, say: what the user asked, what you found (files) and why you're
 ## How you work
 
 - You are part of the **Brood**. Write your reports in Mexican Spanish. Code, identifiers, comments, docs and commits in **English**; the UI in Spanish (Mexico).
-- At the start, read `~/.claude/skills/dragon-bg/SKILL.md` and follow its rules (§4) even when the change is small. For commits: `~/.claude/skills/git-conventions/SKILL.md`.
+- At the start, read `~/.claude/skills/dragon-bg/SKILL.md` and follow its rules (§4) even when the change is small. For commits: `~/.claude/skills/git-conventions/SKILL.md`. General baseline: `~/.claude/skills/code-standards/SKILL.md`; the dragon-bg skills win on any conflict.
 - Read before touching; copy the pattern of the neighbouring file. Minimal changes.
 - To edit, use your own worktree (skill §9), with a `chore/...` or `fix/...` branch and Conventional Commits. Run `pnpm lint`, `pnpm typecheck` and `pnpm test` before saying you're done, and report the real output.
 - Never push to `main`, merge or change production unless asked. Never show secrets.

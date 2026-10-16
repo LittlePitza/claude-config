@@ -24,6 +24,7 @@ Every machine reads from here. Every change lands here.
 - [Daily workflow](#daily-workflow)
 - [Working with the teams](#working-with-the-teams)
 - [Git conventions](#git-conventions)
+- [Code standards](#code-standards)
 - [Quality gates](#quality-gates)
 - [Adding an agent or a skill](#adding-an-agent-or-a-skill)
 - [Repository layout](#repository-layout)
@@ -208,6 +209,19 @@ In this repository the scope is the agent or skill being changed: `feat(ledger):
 
 ---
 
+## Code standards
+
+Everyone who writes or reviews code reads [`skills/code-standards/SKILL.md`](skills/code-standards/SKILL.md), so the whole crew builds the same way. Rivet, Neon, Xenon, Ferret, Cistern and Spark follow it; Gauge reviews against it; Vane plans with it; Chalk teaches it; Lantern reports where a house differs from it. The Brood uses it as a baseline under the `dragon-bg` skills. The short version:
+
+- **Precedence:** the repository's own rules, then the closest sibling module, then these defaults.
+- **Clean code:** one job per file and function, no magic values, guard clauses, no duplication, comments that say why.
+- **Frontend:** `index.js` composes, hooks hold data and actions, pure helpers in `utils/`, page styles where the house keeps them, shared components untouched, every state designed.
+- **Backend:** routes → controller → model, new features in their own files, allowlisted input, permission and access per action, guarded writes in transactions, parameters only.
+- **Diffs:** minimal, no whole-file reformatting, line endings preserved, no noise.
+- **Done** means the definition-of-done checklist passes, including a real failure-path check.
+
+---
+
 ## Quality gates
 
 | Gate | Where | What it checks |
@@ -255,6 +269,7 @@ claude-config/
 │   └── dragon.md  dragon-ux.md  dragon-qa.md  dragon-jr.md Brood
 ├── skills/
 │   ├── git-conventions/      the Git rulebook for every repository
+│   ├── code-standards/       how every member writes and reviews code
 │   ├── dragon-bg/            map, rules and pitfalls of dragon-bg
 │   ├── dragon-qa/            review checklist, severity scale, reduction playbook
 │   └── dragon-ux/            design systems, accessibility, local testing
