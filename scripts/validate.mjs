@@ -8,7 +8,7 @@ import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const MODELS = ['haiku', 'sonnet', 'opus', 'inherit'];
+const MODELS = ['haiku', 'sonnet', 'opus', 'fable', 'inherit'];
 const COLORS = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'cyan'];
 const NAME = /^[a-z][a-z0-9-]*$/;
 export const SUBJECT = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: \S.*$/;
