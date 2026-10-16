@@ -50,9 +50,9 @@ The user's **personal development login** was checked with read-only queries (`I
 | Script | Shared database? | Why |
 |---|---|---|
 | `2026-08-20_sla_state_indexes.sql` | Already applied by Cesar (per the user) | DDL; needs elevated rights |
-| `2026-10-15_events_manager_module.sql` | **No, lab only** | Forces `idModule = 61` with `IDENTITY_INSERT`, and its documented rollback uses `DELETE` |
-| `2026-10-16_events_manager_reuse_permissions.sql` (planned) | **No, lab only** | Deactivates the lab-only `eventManager-*` codes |
-| Minimal module registration for the Events Manager (planned) | **Yes** | Inserts module `eventManager` without a fixed id and assigns it in `catRolModules`. Idempotent, rollback by `status = 0`, no own permission codes (it reuses the Events codes) |
+| `local-db/2026-10-15_events_manager_module.sql` (git-excluded) | **No, lab only** | Forces `idModule = 61` with `IDENTITY_INSERT`, and its documented rollback uses `DELETE` |
+| `local-db/2026-10-16_events_manager_reuse_permissions.sql` (git-excluded) | **No, lab only** | Deactivates the lab-only `eventManager-*` codes |
+| `src/database/migrations/manual/2026-10-16_events_manager_register_module.sql` | **Yes, after Cesar reviews it** (change `@idUser` first) | Inserts module `eventManager` without a fixed id and assigns it in `catRolModules`. Idempotent, rollback by `status = 0`, no own permission codes (it reuses the Events codes) |
 
 ## 4. Schema conventions (from `local-db/schema.sql`)
 
