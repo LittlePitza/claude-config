@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Gauge numbers findings across severities, backs each one with a concrete failing case and its cost if skipped, and closes with what it could not check and the load it assumed.
 - Ferret fixes a bug once in the shared code after checking every caller.
 - Vane sizes each design for the expected load and states it in the plan.
+- Cistern reads the `helpdesk-db` skill first in the Helpdesk projects, before touching their database or its scripts.
 
 ## [1.0.0] - 2026-10-15
 
