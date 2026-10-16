@@ -222,11 +222,14 @@ In this repository the scope is the agent or skill being changed: `feat(ledger):
 Everyone who writes or reviews code reads [`skills/code-standards/SKILL.md`](skills/code-standards/SKILL.md), so the whole crew builds the same way. Rivet, Neon, Xenon, Ferret, Cistern and Spark follow it; Gauge reviews against it; Vane plans with it; Chalk teaches it; Lantern reports where a house differs from it. The Brood uses it as a baseline under the `dragon-bg` skills. The short version:
 
 - **Precedence:** the repository's own rules, then the closest sibling module, then these defaults.
-- **Clean code:** one job per file and function, no magic values, guard clauses, no duplication, comments that say why.
+- **Method:** understand, map the house, design in five lines, build in thin slices, self-review, prove.
+- **Clean code:** one job per file and function, no magic values, guard clauses, no duplication (including inside the new files), and checkable readability rules: lines under 110 characters, `===`, named conditions, no private members of libraries.
+- **Comments:** only what the code cannot say (the why, a contract, a mirror, a shortcut), one marker per file, in English; real examples in `references/comments.md` and `references/readability.md`.
+- **Language:** new identifiers, comments, logs and tests in English; user-facing text in Spanish; house names only where a value really crosses that boundary.
 - **Frontend:** `index.js` composes, hooks hold data and actions, pure helpers in `utils/`, page styles where the house keeps them, shared components untouched, every state designed.
 - **Backend:** routes → controller → model, new features in their own files, allowlisted input, permission and access per action, guarded writes in transactions, parameters only.
 - **Diffs:** minimal, no whole-file reformatting, line endings preserved, no noise.
-- **Done** means the definition-of-done checklist passes, including a real failure-path check.
+- **Done** means the self-review questions were answered and the definition-of-done checklist passes, including a real failure-path check.
 
 ---
 

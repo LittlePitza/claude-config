@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- `code-standards` teaches how to write, not only what to avoid: a working method (understand, map the house, design in five lines, build in thin slices, self-review, prove), checkable readability rules, a comment rulebook, the English/Spanish split with its grey areas and a self-review checklist before reporting, plus `references/comments.md` and `references/readability.md` with good and bad examples taken from the crew's own code.
+- Rivet and Neon build by that method and carry an explicit quality bar (solidity, readability, comments, language, shared mechanics written once); their reports say what the self-review caught and fixed.
 - Xenon follows `lead-protocol`: launches juniors directly and proposes its builders, with the model for each, for the user to approve.
 - Spark runs on `sonnet` and, with Lantern, forms the junior tier that leads may launch directly; a hook in each lead allows only those two.
 - Every member without a `tools` list declares `disallowedTools: Agent`, so only leads can launch agents.
