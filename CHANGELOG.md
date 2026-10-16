@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The validator accepts `fable` as an agent model.
 - `code-standards` skill: one way of writing code for the whole crew (precedence, scope and the smallest complete change, clean code, frontend and backend structure, SQL scripts, diff hygiene, reviewing, definition of done). Every member that writes or reviews code is linked to it; the Brood uses it as a baseline under the `dragon-bg` skills.
 - Vane dispatches work: every plan that hands out tasks includes a table with member, model, effort and context per step, plus token-saving rules.
+- `lead-protocol` skill: how a lead triages, launches juniors, writes the dispatch proposal and runs the approval loop.
 
 ### Changed
 

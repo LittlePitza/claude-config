@@ -275,6 +275,7 @@ claude-config/
 ├── skills/
 │   ├── git-conventions/      the Git rulebook for every repository
 │   ├── code-standards/       how every member writes and reviews code
+│   ├── lead-protocol/        how a lead triages, dispatches and gets approval
 │   ├── dragon-bg/            map, rules and pitfalls of dragon-bg
 │   ├── dragon-qa/            review checklist, severity scale, reduction playbook
 │   └── dragon-ux/            design systems, accessibility, local testing
