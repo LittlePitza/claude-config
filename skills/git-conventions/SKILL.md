@@ -29,6 +29,7 @@ One set of rules for every repository we touch. Short version: **small atomic co
 - Default naming: `<type>/<short-kebab-summary>`, for example `feat/cart-empty-state`, `fix/login-token-check`, `docs/readme-install`.
 - One purpose per branch. Branch from the freshly fetched base: `git fetch origin && git switch -c <branch> origin/<base>`.
 - If the repo uses one long-lived branch per developer, work there and keep it in sync with the base.
+- Helpdesk repositories (`helpdesk-maderas-api`, `helpdesk-maderas-app`) have their own workflow with private local task branches: read `references/helpdesk-workflow.md`.
 - Delete merged branches (local and remote) once the PR is merged.
 
 ## 3. Commit messages (default: Conventional Commits 1.0)
