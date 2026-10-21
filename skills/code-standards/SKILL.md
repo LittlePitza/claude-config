@@ -166,7 +166,7 @@ FeatureName/
 
 ## 10. Reviewing
 
-For every review of a diff, branch or module:
+For every review of a diff, branch or module (the delivery bar, architecture principles and scoring live in `references/quality-bar.md`; apply it in full):
 
 - **Read past the diff.** The callers of every changed function, what it calls, and its tests. A change can break code it does not touch.
 - **Know the expected load.** Find it in the repository (README, deploy config, how it is used): one person running a script, or many users and processes at once. Judge scale against it and say which load you assumed. Typical breaks at scale: check-then-write races, the same work done by every process, lists or memory that only grow, a query per item, O(n²) on large input, per-process state that must be shared.

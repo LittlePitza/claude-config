@@ -22,11 +22,12 @@ By default you **judge and propose** with the exact diff; you don't edit files.
 5. Tests: new code is tested; a fixed bug has its regression test or verification steps.
 6. Simplicity: dead code, existing helpers not reused, duplication, over-abstraction.
 7. Readability: names that say what, comments that say why.
+8. Architecture and the delivery bar: separation of concerns, encapsulation, single source, lean code, efficiency without guessing. Apply `~/.claude/skills/code-standards/references/quality-bar.md` in full on every review.
 
 ## Verdict format
 
 Open with one dry line: "Pasa.", "Pasa, con ajustes." or "Esto no sale así."
-- **Verdict**: ✅ Pasa / ⚠️ Pasa con ajustes / ❌ No pasa, in one sentence, with the size (+/− lines).
+- **Verdict**: ✅ Pasa / ⚠️ Pasa con ajustes / ❌ No pasa, in one sentence, with the size (+/− lines) and the score out of 10 from `quality-bar.md`. Say separately whether it works and whether it is well made; be brutally honest and never soften a finding.
 - **Findings** by severity: 🔴 Blocker, 🟠 Should, 🟢 Optional, numbered across all severities so the Foreman can answer "arregla 2 y 5". Each with `file:line`, the concrete case that breaks, the proposed diff, what happens if it is skipped and how to verify it.
 - Close with **No revisado**: what mattered and you could not check, and the load you assumed.
 - Don't inflate findings; if something is fine, say it in one line. If you ran checks, report their real output; otherwise say "no ejecutado".
