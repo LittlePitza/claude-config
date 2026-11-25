@@ -23,6 +23,7 @@ Every machine reads from here. Every change lands here.
 - [Getting started](#getting-started)
 - [Daily workflow](#daily-workflow)
 - [Working with the teams](#working-with-the-teams)
+- [Eco mode](#eco-mode)
 - [Git conventions](#git-conventions)
 - [Code standards](#code-standards)
 - [Quality gates](#quality-gates)
@@ -201,6 +202,22 @@ Good to know:
 
 ---
 
+## Eco mode
+
+Say **"undercrew -eco ..."** or **"modo eco"** and the Foreman stops executing: it tiers the work (N0-N3), shows a dispatch table for your approval, writes self-contained prompts and launches one Terminal tab per hand, then verifies. The hands are Claude Team (the company account, with the Undercrew as subagents), Codex, Antigravity and OpenCode Go. Without the phrase, everything works as above.
+
+| Rank | Hand | Takes |
+|---|---|---|
+| 1 | Claude Pro, the Foreman | Orchestration only: decide, launch, last look |
+| 2 | Claude Team | Critical work (N3), and what the Foreman would do while its quota lasts: the Team tank empties first |
+| 3 | Codex | Bounded code in a worktree, cross review |
+| 4 | Antigravity | UI (Hydrogen, Neon, Carbon) |
+| 5 | OpenCode Go | Mechanical work, within its 5-hour window |
+
+The playbook is the [`undercrew-eco`](skills/undercrew-eco/SKILL.md) skill: routing, launch commands, prompt kit, blocker monitoring and the lessons of a real topic. Two scripts support it: `scripts/launch-codex.ps1` (Codex headless with the MXC sandbox, optional write access to one folder) and `scripts/watch-hand.ps1` (alerts when a Team session stalls).
+
+---
+
 ## Git conventions
 
 The full rulebook lives in [`skills/git-conventions/SKILL.md`](skills/git-conventions/SKILL.md) and applies to every repository the teams touch. Ledger owns it. The short version:
@@ -283,6 +300,7 @@ claude-config/
 │   ├── git-conventions/      the Git rulebook for every repository
 │   ├── code-standards/       how every member writes and reviews code
 │   ├── lead-protocol/        how a lead triages, dispatches and gets approval
+│   ├── undercrew-eco/        eco mode: how the Foreman orchestrates console tools
 │   ├── helpdesk-db/          Helpdesk databases, verified permissions, script rules
 │   ├── dragon-bg/            map, rules and pitfalls of dragon-bg
 │   ├── dragon-qa/            review checklist, severity scale, reduction playbook
@@ -290,7 +308,9 @@ claude-config/
 ├── scripts/
 │   ├── install.ps1           Windows installer
 │   ├── install.sh            macOS / Linux installer
-│   └── validate.mjs          repository validator
+│   ├── validate.mjs          repository validator
+│   ├── launch-codex.ps1      eco mode: Codex headless on one folder (Windows)
+│   └── watch-hand.ps1        eco mode: alerts when a Team session stalls (Windows)
 ├── .githooks/commit-msg      commit-message rules
 ├── .github/                  CI, Dependabot, CODEOWNERS, PR template
 ├── CHANGELOG.md
