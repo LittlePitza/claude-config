@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- `undercrew-eco` skill: how the Foreman (Claude Pro) orchestrates several console tools in eco mode without executing. Trigger phrase, hierarchy (Foreman, Claude Team, Codex and Antigravity as peers, OpenCode), the "Team tank first" quota rule, N0-N3 routing with model per level, launch commands for every hand, the round flow with contract, prompt skeleton and common rules, Team closing a whole round, blocker monitoring, practical limits (tabs, absolute worktree paths, no automated Chromium, folder trust, commits only through Ledger) and lessons from a real five-round topic. Machine-specific values are listed as settings, not rules.
+- `scripts/launch-codex.ps1`: runs Codex headless on one folder with the MXC sandbox, read-only or with `-Write`, without the Store PowerShell on the PATH and with the browser plugins off; `-DryRun` shows the command without spending quota.
+- `scripts/watch-hand.ps1`: follows a Claude Team session transcript and prints `STALLED`, `RESUMED` or `DONE` so the Foreman can warn the user the moment a hand waits on a question.
 - Lantern, the Undercrew scout: maps an existing module end to end (flows across layers, data model, lifecycle, permissions, team patterns, gaps) in a fixed report format so several scouts can run in parallel and be merged.
 - Chalk, the Undercrew teacher: keeps a learning logbook outside the work repositories, turning each finished step into an entry (what changed, why, how it works, key concepts, traps, exercises and review questions) plus a running glossary.
 - Xenon, the Undercrew design lead and UX/UI expert on the `fable` model: triages, researches and designs, writes a build handoff that Neon executes, and reviews the result in the browser. User-invoked only; never dispatched automatically.
