@@ -24,6 +24,7 @@ Every machine reads from here. Every change lands here.
 - [Daily workflow](#daily-workflow)
 - [Working with the teams](#working-with-the-teams)
 - [Eco mode](#eco-mode)
+- [Setting up a new machine](#setting-up-a-new-machine)
 - [Git conventions](#git-conventions)
 - [Code standards](#code-standards)
 - [Quality gates](#quality-gates)
@@ -218,6 +219,19 @@ The playbook is the [`undercrew-eco`](skills/undercrew-eco/SKILL.md) skill: rout
 
 ---
 
+## Setting up a new machine
+
+[`docs/INSTALL-ENVIRONMENT.md`](docs/INSTALL-ENVIRONMENT.md) rebuilds the whole eco mode environment on a new Windows machine, step by step: base tools, this repository and its junctions, Claude Code (Pro as Foreman, Team as a hand), Codex with its sandbox troubleshooting, Antigravity, OpenCode 2.x with OpenCode Go, WebKit for captures and the Foreman's rules. Every tool has a smoke command with its expected output; anything not run on a clean machine is tagged **unverified**.
+
+| Script | What it does |
+|---|---|
+| `scripts/check-environment.ps1` | Read-only health check: versions, paths, signed-in yes/no (no secret printed), the Codex sandbox, the browser plugins off. Prints a ✓ / ! / ✗ table with the suggested fix; `-Smoke` adds two free smoke tests |
+| `scripts/apply-codex-config.ps1` | Writes only the Codex keys eco mode needs (MXC sandbox, browser plugins off), after a backup; safe to run again; `-DryRun` previews |
+
+The Foreman's standing preferences travel as the clean memory extract in [`docs/foreman-memory/`](docs/foreman-memory/README.md): method only, never the company data that sits beside it in the original memory.
+
+---
+
 ## Git conventions
 
 The full rulebook lives in [`skills/git-conventions/SKILL.md`](skills/git-conventions/SKILL.md) and applies to every repository the teams touch. Ledger owns it. The short version:
@@ -310,7 +324,13 @@ claude-config/
 │   ├── install.sh            macOS / Linux installer
 │   ├── validate.mjs          repository validator
 │   ├── launch-codex.ps1      eco mode: Codex headless on one folder (Windows)
-│   └── watch-hand.ps1        eco mode: alerts when a Team session stalls (Windows)
+│   ├── watch-hand.ps1        eco mode: alerts when a Team session stalls (Windows)
+│   ├── check-environment.ps1 read-only health check of the whole environment (Windows)
+│   └── apply-codex-config.ps1  writes the Codex keys eco mode needs, with a backup (Windows)
+├── docs/
+│   ├── INSTALL-ENVIRONMENT.md  step-by-step setup of a new machine
+│   ├── foreman-memory/       clean extract of the Foreman's standing preferences
+│   └── reference/webkit.cjs  the only browser launcher allowed for automated checks
 ├── .githooks/commit-msg      commit-message rules
 ├── .github/                  CI, Dependabot, CODEOWNERS, PR template
 ├── CHANGELOG.md
