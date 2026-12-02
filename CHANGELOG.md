@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- `undercrew-crew` skill, triggered by "undercrew -crew": the Foreman on Claude Max leads Antigravity (Gemini AI Pro) and Codex (ChatGPT) as one crew and works inside the round. Trust order Claude, Gemini, ChatGPT decides who owns critical work and how deep each review goes; launch the hands first, then the Foreman's own steps; every result cross-reviewed by another model family; 8.5/10 gate; only the Foreman commits; Claude models inside Antigravity as overflow on the Gemini quota; Claude Team only when the user names it. References: prompt changes over eco mode's kit and the quota tanks with their fallbacks.
+- `scripts/watch-hand.ps1` without `-PromptName` watches only a report file and prints `WAITING` every `-IdleMinutes`, for Codex and Antigravity hands.
+
 - Five Undercrew specialists that fill roles nobody held: **Plumb** (tests: gap analysis, tests in the house runner, a regression test per fixed bug, WebKit-only end to end), **Tripwire** (read-only sweep for silent failures and half-done writes), **Bellows** (performance, measure before and after, SQL left to Cistern), **Solder** (broken builds and installs, smallest diff, never weakening a config) and **Stencil** (repository docs checked against the code, nothing internal inside a repo). All on `sonnet`.
 - `review-checklists` skill: what to look for per stack (JavaScript and Node/Express, React 16 to 19 with JSS, NestJS, plain PHP) and per concern (security, error handling, performance, testing), plus a verification summary that keeps local checks and the target environment on separate lines.
 - `change-impact` skill: evidence-backed impact table and release order before cross-module or API-plus-App work, and the scope check of the real diff after it.

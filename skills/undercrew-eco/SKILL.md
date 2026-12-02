@@ -14,7 +14,7 @@ The Foreman (Claude Pro, the main session) **thinks, routes, launches and takes 
 
 ## 1. Trigger
 
-Active only when the user says **"undercrew -eco ..."** or **"modo eco"**. Without it, work normally (Undercrew subagents plus the token rules). Eco mode is never the default; it ends when the user drops it.
+Active only when the user says **"undercrew -eco ..."** or **"modo eco"**. Without it, work normally (Undercrew subagents plus the token rules). Eco mode is never the default; it ends when the user drops it. **"undercrew -crew"** is a different mode, where the Foreman also works: follow the `undercrew-crew` skill instead.
 
 ## 2. Hierarchy and the quota rule
 

@@ -24,6 +24,7 @@ Every machine reads from here. Every change lands here.
 - [Daily workflow](#daily-workflow)
 - [Working with the teams](#working-with-the-teams)
 - [Eco mode](#eco-mode)
+- [Crew mode](#crew-mode)
 - [Setting up a new machine](#setting-up-a-new-machine)
 - [Git conventions](#git-conventions)
 - [Code standards](#code-standards)
@@ -229,6 +230,21 @@ The playbook is the [`undercrew-eco`](skills/undercrew-eco/SKILL.md) skill: rout
 
 ---
 
+## Crew mode
+
+Say **"undercrew -crew ..."** and three plans work as one crew, with the Foreman inside the work: it splits the task, launches the hands in parallel, builds and reviews its own share meanwhile, has every result cross-reviewed by a different model family, integrates and commits. Trust decides who owns the critical work and how deep each review goes.
+
+| Trust | Member | Plan | Takes |
+|---|---|---|---|
+| 1 | The Foreman and its Undercrew subagents | Claude Max | Design, contracts, critical steps (auth, permissions, SQL that writes, migrations, data), integration, verification, commits |
+| 2 | Antigravity | Gemini AI Pro | Interfaces, mockups, second opinions; its Claude models are the overflow for Claude-quality work on the Gemini quota |
+| 3 | Codex | ChatGPT | Bounded code in a worktree, tests, mechanical batches, read-only cross-review; reviewed the most |
+| - | Claude Team | company | Only when the user names it |
+
+Nothing passes below 8.5/10 from two reviewers of different families. Eco mode stays as it was, for rounds where the Foreman only orchestrates. The playbook is the [`undercrew-crew`](skills/undercrew-crew/SKILL.md) skill, with its prompt changes and quota tanks under `references/`. It reuses eco mode's launchers and prompt kit; `scripts/watch-hand.ps1` without `-PromptName` watches a Codex or Antigravity report.
+
+---
+
 ## Setting up a new machine
 
 [`docs/INSTALL-ENVIRONMENT.md`](docs/INSTALL-ENVIRONMENT.md) rebuilds the whole eco mode environment on a new Windows machine, step by step: base tools, this repository and its junctions, Claude Code (Pro as Foreman, Team as a hand), Codex with its sandbox troubleshooting, Antigravity, OpenCode 2.x with OpenCode Go, WebKit for captures and the Foreman's rules. Every tool has a smoke command with its expected output; anything not run on a clean machine is tagged **unverified**.
@@ -355,6 +371,7 @@ claude-config/
 │   ├── change-impact/        impact analysis before cross-module work and the scope check after it
 │   ├── lead-protocol/        how a lead triages, dispatches and gets approval
 │   ├── undercrew-eco/        eco mode: how the Foreman orchestrates console tools
+│   ├── undercrew-crew/       crew mode: Claude Max, Antigravity and Codex as one crew, the Foreman works too
 │   ├── helpdesk-db/          Helpdesk databases, verified permissions, script rules
 │   ├── dragon-bg/            map, rules and pitfalls of dragon-bg
 │   ├── dragon-qa/            review checklist, severity scale, reduction playbook
@@ -367,7 +384,7 @@ claude-config/
 │   ├── install.sh            macOS / Linux installer
 │   ├── validate.mjs          repository validator
 │   ├── launch-codex.ps1      eco mode: Codex headless on one folder (Windows)
-│   ├── watch-hand.ps1        eco mode: alerts when a Team session stalls (Windows)
+│   ├── watch-hand.ps1        eco and crew modes: alerts when a hand stalls or its report is late (Windows)
 │   ├── check-environment.ps1 read-only health check of the whole environment (Windows)
 │   └── apply-codex-config.ps1  writes the Codex keys eco mode needs, with a backup (Windows)
 ├── docs/
