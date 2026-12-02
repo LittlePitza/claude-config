@@ -102,6 +102,14 @@ test('asks before editing existing lint, format and type configs', () => {
   assert.equal(decision(evaluate({ tool_name: 'Edit', tool_input: { file_path: '/repo/.githooks/commit-msg' } })), 'ask');
 });
 
+test('ignores heredoc bodies written to files, not those fed to a shell', () => {
+  const toFile = "cat > notes.cjs <<'EOF'\nconst rule = 'taskkill /IM x.exe and msedge are blocked';\nEOF\nnode notes.cjs";
+  assert.equal(decision(bash(toFile)), 'allow');
+  assert.equal(decision(bash("bash <<'EOF'\ntaskkill /IM node.exe\nEOF")), 'deny');
+  assert.equal(decision(bash("cat > x.sql <<'EOF'\nDROP TABLE dbo.t;\nEOF\nsqlcmd -i x.sql")), 'allow');
+  assert.equal(decision(bash("git commit -F - <<'EOF'\nfix: x\n\nCo-Authored-By: A <a@b.c>\nEOF")), 'deny');
+});
+
 test('fails open on unknown tools and empty input', () => {
   assert.equal(evaluate({}), null);
   assert.equal(evaluate({ tool_name: 'Grep', tool_input: { pattern: 'msedge' } }), null);

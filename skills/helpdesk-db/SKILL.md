@@ -11,8 +11,10 @@ SQL Server, database `tickets`, consumed by `helpdesk-maderas-api` (raw `mssql`,
 
 | Database | Where | Who may write |
 |---|---|---|
-| **Local lab** | Docker, `helpdesk-maderas-api/local-db/docker-compose.yml` (SQL Server 2022 Developer + Redis; containers `helpdesk-sqlserver`, `helpdesk-redis`), `localhost:1433`. Start the API with `local-db/run-api-local.sh` (preloads `.env.local`) | Any member, freely. Rebuild with `local-db/schema.sql` then `seed-*.sql` (order in each file's header) |
-| **Shared development database** | The one in the API's `.env` | **Nobody from the crew.** Only the user runs scripts there, after review. Members may at most propose a read-only `SELECT` for the user to run |
+| **Local lab** | Docker, `helpdesk-maderas-api/local-db/docker-compose.yml` (SQL Server 2022 Developer + Redis; containers `helpdesk-sqlserver`, `helpdesk-redis`), `localhost:1433`. Start the API with `local-db/run-api-local.sh` (preloads `.env.local`) | Any member, freely, with no user approval: read, write, seed, delete, drop and rebuild. Report every change (what, where, how to undo it) in the final report. Rebuild with `local-db/schema.sql` then `seed-*.sql` (order in each file's header). The same applies to the SQL Server 2019 replica (`sql2019` compose profile, `localhost:1434`) |
+| **Shared development database** | The one in the API's `.env` | **Nobody from the crew without the user's confirmation, read-only `SELECT`s included.** A member stops, says what it needs and why the lab can't answer it, and the Foreman asks the user in chat. Only the user runs scripts that write |
+
+**Lab first (user's rule, 2026-10-19):** answer data questions in the local lab whenever possible, reads included.
 
 - Never read or print `.env` or `.env.local` values.
 - **Which env file the API loads:** `src/config.js` only calls plain `dotenv` `config()`; it does not read `ENV_FILE`, although `local-db/README.md` and `dev-local.ps1` say it does. Use `run-api-local.sh` (it sets `DOTENV_CONFIG_PATH`). If the API starts without it, it hits the **shared** database. Check before any write-capable test.
@@ -31,6 +33,26 @@ The user's **personal development login** was checked with read-only queries (`I
 | `ALTER` on `permission.catModules` | **No.** So no `SET IDENTITY_INSERT`, no DDL (tables, indexes, columns) |
 | Other `permission.*` tables (`catRoles`, `catSubHeader`, `catModulesFather`, `catTypeRol`, `users`, `usersParams`, `userAreas`, `userDepartments`, ...) | **Not verified** |
 | `events.*`, `dbo.*`, `catalog.*`, `ticket.*`, `sla.*`, `form.*`, `solicitudes.*`, `log.*`, ... | **Not verified.** Run the check in section 6 before planning a script that writes there |
+
+### Cross-database reads: `cobranza` (verified 2026-10-19)
+
+Checked with the personal login (`HAS_DBACCESS`, `HAS_PERMS_BY_NAME ... 'SELECT'`, `SELECT TOP (1) 1`). All returned 1, no Msg 229 / 916.
+
+| Object | Result |
+|---|---|
+| Database `cobranza` (`HAS_DBACCESS`) | **Yes** |
+| `cobranza.dbo.tblProyecto`, `Condominios`, `Condominio_Proyecto` | **SELECT: yes** |
+| The other 10 `cobranza` objects the API reads (`Viviendas`, `view_viviendasPV`, `tbl_dPersonales`, `tbl_contactos`, `CatEstados`, `CatMunicipios`, `Persona_Vivienda`, `tbl_tipoRelacionPersonaVivienda`, `tblEstatusVivivienda`, `listado_clientes_activos_pv`) | **Not verified** |
+| INSERT / UPDATE / DELETE on `cobranza` | **Not verified** (Helpdesk only reads it) |
+| The API's login on `cobranza` | **Not verified.** Only evidence: the Events queries already join `tblProyecto` and `Condominios` on the shared database |
+
+Data rules for these catalogs:
+- `Condominio_Proyecto`: one `idCondominio` belongs to several projects, so a condominium is unique only as `(id_proy, idCondominio)`, or by the surrogate `idProyCond`. Filter condominiums by `id_proy`, store `idProyCond` (or both ids), and never join `Condominio_Proyecto` on `idCondominio` alone (row fan-out inflates counts).
+- `Condominio_Proyecto.estatus` is 1, 0 or -1; filter `estatus = 1` as `getCondominiosFilter` does. The meaning of -1 is unconfirmed (e.g. `id_proy` 57 / `idCondominio` 1530); never hard-code those ids.
+- `tblProyecto.estatus` uses a different domain (the code filters `IN (1,2)`).
+- No foreign key can cross databases: a `(idProyecto, idCondominio)` pair stored in `tickets` (e.g. `events.catSpace`) is not validated against `Condominio_Proyecto`.
+- `cobranza` collation is not verified; text joins against `tickets` may need `COLLATE`.
+- The local lab has its own `cobranza` database (accessed as `sa`), so it cannot test permissions.
 
 - This is the personal login, **not the API's login** (the one in `.env`). The API code does run real `DELETE`s (`db.delete`, e.g. `events.usersEvent`, `sla.agentReminder`), so its login probably has more rights. Its permissions are unknown; never assume the personal login's limits apply to the API or the other way around.
 
@@ -101,7 +123,7 @@ Then update the table in section 2 with the date and result.
 
 ## 7. Permission model in one paragraph
 
-`catModules` (pages) → `catModulePermission` → `catPermission` (`<suffix>-<action>` codes). Role grants live in `catRolModules` + `rolPermissions`; per-user exceptions in `catUserModules` + `userPermisions` (`isAllowed = 0` is an explicit deny). `LoginModel.getPermissions` / `hasPermissionByCode` evaluate them live; the front only gets a snapshot at login. Details: `GitHub/md/LANTERN-PERMISOS-2026-10-16.md`.
+`catModules` (pages) → `catModulePermission` → `catPermission` (`<suffix>-<action>` codes). Role grants live in `catRolModules` + `rolPermissions`; per-user exceptions in `catUserModules` + `userPermisions` (`isAllowed = 0` is an explicit deny). `LoginModel.getPermissions` / `hasPermissionByCode` evaluate them live; the front only gets a snapshot at login. Details: `GitHub/md/3-administrador/LANTERN-PERMISOS-2026-10-16.md`.
 
 ## 8. How the API talks to the database (`src/database/db.js`)
 

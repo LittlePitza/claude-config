@@ -68,14 +68,24 @@ function segments(command) {
   return command.split(/\r?\n|;|&&|\|\||\|/).map((s) => s.trim()).filter(Boolean);
 }
 
-function checkCommand(command) {
+// A heredoc body is text written to a file or fed to a program, not commands, unless a shell reads it.
+function stripHeredocs(command) {
+  return command.replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n([\s\S]*?)\n\s*\2[ \t]*(?=\r?\n|$)/g, (match, quote, tag, rest, body, offset, full) => {
+    const opener = full.slice(full.lastIndexOf('\n', offset) + 1, offset) + rest;
+    return /\b(?:bash|sh|zsh|pwsh|powershell|cmd)\b/i.test(opener) ? match : `<<${tag}\n${tag}`;
+  });
+}
+
+function checkCommand(raw) {
   const deny = [];
   const ask = [];
+  const command = stripHeredocs(raw);
 
   if (/\bgit\b/i.test(command) && /--no-verify\b|core\.hookspath/i.test(command)) {
     deny.push('Saltarse los hooks de git (--no-verify / core.hooksPath) no está permitido: arregla lo que el hook reporta.');
   }
-  if (/\bgit\b[\s\S]*\bcommit\b/i.test(command) && /co-authored-by\s*:|generated with\s*\[?claude/i.test(command)) {
+  // Raw on purpose: a commit message often arrives through a heredoc (git commit -F - <<EOF).
+  if (/\bgit\b[\s\S]*\bcommit\b/i.test(raw) && /co-authored-by\s*:|generated with\s*\[?claude/i.test(raw)) {
     deny.push('Nada de Co-Authored-By ni "Generated with" en los commits: quita la atribución y vuelve a intentar.');
   }
   if (KILL_BY_NAME.some((re) => re.test(command))) {
