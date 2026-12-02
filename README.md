@@ -69,6 +69,11 @@ The general-purpose team, for any project except `dragon-bg`.
 | **Lantern** | Scout. Maps an existing module end to end before anyone works on it, in a fixed format so parallel scouts can be merged. | Sonnet | Read-only |
 | **Chalk** | Teacher. Keeps a learning logbook while the work happens: what changed, why, how it works, exercises. | Sonnet | Writes only the logbook, outside repos |
 | **Spark** | Junior. Mechanical, bounded tasks; escalates everything else. | Sonnet | Full |
+| **Plumb** | Tests. Finds what a change leaves untested, writes the tests in the house runner, turns every fixed bug into a regression test. | Sonnet | Full, tests only |
+| **Tripwire** | Silent failures. Sweeps a module for swallowed errors, lying fallbacks, lost context and half-done writes. | Sonnet | Read-only |
+| **Bellows** | Performance. Measures first, finds where time and memory go in Node, React, the bundle or the network; SQL stays with Cistern. | Sonnet | Read-only + browser |
+| **Solder** | Build fixer. Broken builds, installs, type and lint errors, with the smallest diff and never by weakening a config. | Sonnet | Full |
+| **Stencil** | Repository docs. README, setup, environment variables, API reference, changelog; every claim checked against the code. | Sonnet | Full, docs only |
 
 **Leads and juniors.** Keystone and Xenon are leads: only the user invokes them, and they follow the `lead-protocol` skill. They launch the juniors (Spark, Lantern) themselves; a hook in their definition blocks any other launch. Every other member reaches the work through a dispatch plan the user approves and the Foreman launches. No other member can launch agents (`disallowedTools: Agent`).
 
@@ -102,6 +107,11 @@ Dedicated to `dragon-bg` (Next.js 16, Prisma 7/MariaDB, Hostinger). They read th
 | Learning how an existing module works | Undercrew | Vane splits it, Lantern scouts each slice |
 | Learning from the work as it happens | Undercrew | Chalk, after each finished step |
 | Small mechanical fixes and lookups | Undercrew | Spark |
+| Missing tests, regression tests for a fixed bug | Undercrew | Plumb |
+| Errors that vanish, data left half-written | Undercrew | Tripwire sweeps, Rivet or Ferret fixes |
+| A slow screen, endpoint or job | Undercrew | Bellows measures (Cistern for SQL), Rivet or Neon builds |
+| The build, install or type check is broken | Undercrew | Solder |
+| README, setup guide, API reference out of date | Undercrew | Stencil |
 
 When the Foreman delegates, it announces the team and the member: *"Undercrew → Vane plans, Rivet builds, Gauge reviews, Ledger commits."*
 
@@ -273,8 +283,35 @@ Everyone who writes or reviews code reads [`skills/code-standards/SKILL.md`](ski
 | CI | `.github/workflows/ci.yml` | Runs the validator over the whole history and a secret scan on every push and pull request |
 | Dependency updates | `.github/dependabot.yml` | Monthly updates for the actions used in CI |
 | Review | `.github/CODEOWNERS`, `.github/pull_request_template.md` | Owner review and a checklist on every pull request |
+| Guard hook | `hooks/guard.mjs`, tests in `hooks/guard.test.mjs` | Enforces the machine rules in every session (see below) |
 | Consistency | `.editorconfig`, `.gitattributes` | UTF-8, LF line endings (CRLF for PowerShell), final newline |
 | History | `CHANGELOG.md` | Every notable change, in [Keep a Changelog](https://keepachangelog.com) format |
+
+### The guard hook
+
+Rules written in a prompt are advice; a hook is a lock. `hooks/guard.mjs` runs before every tool call of every session on the machine (the main session and every agent) and turns the standing rules into decisions:
+
+| Decision | What |
+|---|---|
+| **Deny** | Launching or automating Chrome, Edge, Chromium or any Chromium-based browser (Playwright without WebKit, Puppeteer, Lighthouse); killing processes by name; `--no-verify` or `core.hooksPath` on git; `Co-Authored-By` or "Generated with" in a commit |
+| **Ask** | Recursive deletes outside the temp folders, force pushes, `reset --hard`, `clean -f`, discarding all changes, deleting unmerged branches or stashes, `DROP`, `TRUNCATE`, `DELETE` without `WHERE`, `docker compose down -v`, publishing a package, editing an existing lint/format/type config or git hook, reading or editing a `.env` file |
+
+It fails open: unknown input or an internal error lets the call through. It is not installed by the installer; register it once in `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Read|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "node \"C:/Users/<you>/repos/claude-config/hooks/guard.mjs\"" }]
+      }
+    ]
+  }
+}
+```
+
+Run its tests after any change: `node --test hooks/guard.test.mjs`.
 
 ---
 
@@ -308,17 +345,23 @@ Then validate, add a `CHANGELOG.md` entry under `Unreleased`, and commit followi
 claude-config/
 ├── agents/                   team members, one file each
 │   ├── keystone.md  vane.md  rivet.md  ferret.md  cistern.md  gauge.md
-│   ├── neon.md  xenon.md  deadbolt.md  ledger.md  lantern.md  chalk.md  spark.md  Undercrew
+│   ├── neon.md  xenon.md  deadbolt.md  ledger.md  lantern.md  chalk.md  spark.md
+│   ├── plumb.md  tripwire.md  bellows.md  solder.md  stencil.md                 Undercrew
 │   └── dragon.md  dragon-ux.md  dragon-qa.md  dragon-jr.md Brood
 ├── skills/
 │   ├── git-conventions/      the Git rulebook for every repository
 │   ├── code-standards/       how every member writes and reviews code
+│   ├── review-checklists/    what to look for per stack: JS/Node, React, NestJS, PHP, security, errors, performance, tests
+│   ├── change-impact/        impact analysis before cross-module work and the scope check after it
 │   ├── lead-protocol/        how a lead triages, dispatches and gets approval
 │   ├── undercrew-eco/        eco mode: how the Foreman orchestrates console tools
 │   ├── helpdesk-db/          Helpdesk databases, verified permissions, script rules
 │   ├── dragon-bg/            map, rules and pitfalls of dragon-bg
 │   ├── dragon-qa/            review checklist, severity scale, reduction playbook
 │   └── dragon-ux/            design systems, accessibility, local testing
+├── hooks/
+│   ├── guard.mjs             PreToolUse guard that enforces the machine rules
+│   └── guard.test.mjs        its tests (node --test)
 ├── scripts/
 │   ├── install.ps1           Windows installer
 │   ├── install.sh            macOS / Linux installer
