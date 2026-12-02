@@ -12,11 +12,13 @@
 # Usage:
 #   & ~/repos/claude-config/scripts/watch-hand.ps1 -Report <report.md> -PromptName <prompt file name> [-IdleMinutes 5]
 #
-# Only Claude sessions leave a transcript there. For Codex, Antigravity or OpenCode, watch the report file
-# and read the Terminal tab instead.
+# Only Claude sessions leave a transcript there. For Codex, Antigravity or OpenCode, leave out -PromptName:
+# the script then watches the report alone and prints "WAITING ..." every -IdleMinutes until it appears, so
+# the Foreman reads the Terminal tab at that moment (used by undercrew-crew).
+#   & ~/repos/claude-config/scripts/watch-hand.ps1 -Report <report.md> [-IdleMinutes 10]
 param(
     [Parameter(Mandatory)] [string] $Report,
-    [Parameter(Mandatory)] [string] $PromptName,
+    [string] $PromptName,
     [datetime] $Since = (Get-Date).AddMinutes(-1),
     [int] $IdleMinutes = 5,
     [int] $PollSeconds = 30,
@@ -33,14 +35,25 @@ function Find-Transcript {
         Select-Object -First 1
 }
 
-$deadline = (Get-Date).AddMinutes($MaxMinutes)
+$start = Get-Date
+$deadline = $start.AddMinutes($MaxMinutes)
 $transcript = $null
 $stalled = $false
+$nextWaiting = $start.AddMinutes($IdleMinutes)
 
 while ((Get-Date) -lt $deadline) {
     if (Test-Path -LiteralPath $Report) {
         Write-Output "DONE: report exists at $Report"
         return
+    }
+    if (-not $PromptName) {
+        if ((Get-Date) -ge $nextWaiting) {
+            $elapsed = [int]((Get-Date) - $start).TotalMinutes
+            Write-Output "WAITING: $elapsed min and no report yet at $Report. Read the hand's Terminal tab: is it working or asking something?"
+            $nextWaiting = (Get-Date).AddMinutes($IdleMinutes)
+        }
+        Start-Sleep -Seconds $PollSeconds
+        continue
     }
     if (-not $transcript) { $transcript = Find-Transcript }
     if ($transcript) {
