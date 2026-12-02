@@ -31,6 +31,14 @@ One set of rules for every repository we touch. Short version: **small atomic co
 - If the repo uses one long-lived branch per developer, work there and keep it in sync with the base.
 - Helpdesk repositories (`helpdesk-maderas-api`, `helpdesk-maderas-app`) have their own workflow with private local task branches: read `references/helpdesk-workflow.md`.
 - Delete merged branches (local and remote) once the PR is merged.
+- **Parallel branches in flight → use `git worktree`, never a second checkout in the same tree.** `git worktree add <sibling-folder> -b <new-branch> <base>` gives independent HEAD/index so two agents (or an agent and a human) can work different branches at once without stepping on each other's checkout. A worktree starts with no `node_modules`/`.next`/generated client: run the repo's install and any codegen (`prisma generate`, etc.) inside it before anyone runs tests there.
+
+### Git network operations that hang instead of erroring
+
+A `fetch`/`pull`/`clone`/`push` that hangs with no output (even past a long timeout) is usually a credential helper (e.g. `git-credential-manager`) blocked waiting on an interactive browser/GUI prompt that nothing in this environment can answer — it is not a dead remote. Diagnosis: run it backgrounded with `GIT_TERMINAL_PROMPT=0 GIT_CURL_VERBOSE=1`, redirect to a file (not a pipe through a paging command, which buffers until the process exits) and read it with `read_file`/poll; a `401` with `www-authenticate: Basic realm=...` confirms it is stuck on auth, not network.
+- Before waiting on a `fetch` at all, check whether you actually need it: if the local ref you'd branch from already matches the remote SHA other teammates/reports already confirmed (`git rev-parse main origin/main`, or just trust a SHA pinned earlier in the conversation), create the branch/worktree from the local ref and skip the network call entirely.
+- Getting `git fetch` itself working again (fixing the credential helper) is environment/credentials setup, not a workflow rule — hand that to the user or whoever owns the machine; don't block the task on it when the local state is already sufficient.
+- A `push` can also just be slow (large pack, slow link) rather than stuck on auth — it keeps printing nothing after `Pushing to ...` for minutes and then succeeds on its own. Do not kill it and retry in a fresh foreground call (repeated foreground retries that each hit the terminal timeout look identical to a real hang and waste calls). Launch it once with `terminal(background=true, notify=true)`, then `process_manage(action='wait', ...)` in a loop (or just let the completion notification arrive) instead of re-running the command. Verify the result afterward with `git ls-remote origin refs/heads/<branch>` regardless of what the push output claims.
 
 ## 3. Commit messages (default: Conventional Commits 1.0)
 
