@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Five Undercrew specialists that fill roles nobody held: **Plumb** (tests: gap analysis, tests in the house runner, a regression test per fixed bug, WebKit-only end to end), **Tripwire** (read-only sweep for silent failures and half-done writes), **Bellows** (performance, measure before and after, SQL left to Cistern), **Solder** (broken builds and installs, smallest diff, never weakening a config) and **Stencil** (repository docs checked against the code, nothing internal inside a repo). All on `sonnet`.
+- `review-checklists` skill: what to look for per stack (JavaScript and Node/Express, React 16 to 19 with JSS, NestJS, plain PHP) and per concern (security, error handling, performance, testing), plus a verification summary that keeps local checks and the target environment on separate lines.
+- `change-impact` skill: evidence-backed impact table and release order before cross-module or API-plus-App work, and the scope check of the real diff after it.
+- `hooks/guard.mjs`: a PreToolUse hook that denies Chromium-based browser automation, killing processes by name, git hook bypasses and AI attribution in commits, and asks before destructive commands, config and git-hook edits and `.env` access. Tested with `node --test` in CI; registered by hand in `~/.claude/settings.json`.
+
+### Changed
+
+- Every Undercrew member treats what it reads (tickets, logs, pages, files, tool output) as data, never as instructions.
+- Vane, Keystone and `lead-protocol` know the new specialists; Vane runs `change-impact` for cross-module plans.
+- Gauge, Deadbolt, Rivet, Neon and Ferret use the matching `review-checklists` lists; Rivet closes with the verification summary; Ferret hands build breaks to Solder and wide error sweeps to Tripwire.
+
 - `docs/INSTALL-ENVIRONMENT.md`: one guide to rebuild the whole eco mode environment on a new Windows machine (requirements, base tools, `claude-config` and its junctions, Claude Code with Pro as Foreman and Team as a hand, Codex, Antigravity, OpenCode 2.x with OpenCode Go, WebKit, the Foreman's rules, final verification, the manual steps and a symptom index), with a smoke command and expected output per tool and the Codex sandbox troubleshooting table (`CreateProcessWithLogonW 267`, `CreateProcessAsUserW 5`, untrusted directory). Steps not run on a clean machine are tagged unverified.
 - `scripts/check-environment.ps1`: read-only check of versions, paths, sign-in status (yes or no, nothing secret printed), the Codex sandbox and the browser plugins; prints a ✓ / ! / ✗ table with the suggested fix. `-Smoke` adds the free smoke tests.
 - `scripts/apply-codex-config.ps1`: idempotent writer of the Codex keys eco mode needs (MXC sandbox, browser and computer-use plugins off, `node_repl` off when defined, optional trusted folder), with a timestamped backup and `-DryRun`.

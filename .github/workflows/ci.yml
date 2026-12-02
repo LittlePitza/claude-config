@@ -24,6 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/validate.mjs --commits
+      - run: node --test hooks/guard.test.mjs
 
   secrets:
     name: Secret scan

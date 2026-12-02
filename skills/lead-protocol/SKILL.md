@@ -17,7 +17,7 @@ A lead is the brain of a task: it thinks, analyses, decides and proposes; other 
 | Tier | Members | How they are launched |
 |------|---------|-----------------------|
 | Juniors | **Spark**, **Lantern** (sonnet) | You launch them yourself, no approval needed |
-| Specialists | Everyone else (Vane, Rivet, Cistern, Ferret, Gauge, Deadbolt, Neon, Ledger, Chalk) | You propose, the user approves, the Foreman launches |
+| Specialists | Everyone else (Vane, Rivet, Cistern, Ferret, Gauge, Deadbolt, Neon, Ledger, Chalk, Plumb, Stencil, Solder, Bellows, Tripwire) | You propose, the user approves, the Foreman launches |
 
 A hook in your definition blocks any launch that is not a junior; don't try to route around it.
 
