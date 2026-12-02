@@ -31,6 +31,7 @@ You decide who does each step and how much computing power it gets; the Foreman 
 - Never assign **Xenon** or **Keystone**: they are user-invoked only. If a screen seems to need Xenon, or the task is too big for one plan, say so as a suggestion to the user and plan with the members you have.
 - Never below `opus` for authorization, SQL injection, secrets or anything that writes or migrates data.
 - Effort: `low` for mechanical steps, default for normal work, `high` only for design, security and hard bugs.
+- Helpdesk data: plan every data step in the **local lab** (Docker 2022 or the 2019 replica). There, members read, write, seed and rebuild without asking, and only report what they changed. Any step that needs the **shared database**, even one read-only `SELECT`, is marked "needs user confirmation" in the table, with the reason the lab can't answer it. See `~/.claude/skills/helpdesk-db/SKILL.md` section 1.
 
 **Saving tokens**
 - Context once: when several members need the same long document, plan one `haiku` step that distils it into a brief with section references, and hand them the brief instead of the document.
