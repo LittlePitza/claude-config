@@ -114,6 +114,10 @@ CI order: lint → prisma generate → typecheck → unit → migrate deploy →
 ## 7. Pitfalls
 
 - Windows `pnpm build` "Failed to load native binding … DACL" → `SWC_NATIVE_BINDING_CACHE=<repo>\.swc-cache` in `.env.local`.
+- A manual `pnpm build` fails at "Collecting page data … EnvError: MEDIA_DIR" because production mode needs an absolute `MEDIA_DIR`; set it for the shell (`$env:MEDIA_DIR = "<worktree>\.media"`). Playwright's webServer already passes one.
+- Local `pnpm test:e2e`: the Playwright process does not read `.env`, so export only `DATABASE_URL` in the shell (never the whole `.env`: its `NODE_ENV` breaks `next build`). With `E2E_PORT` ≠ 3000, mailed links (`BETTER_AUTH_URL`/`NEXT_PUBLIC_SITE_URL` = :3000) break account.spec, while overriding them breaks seo.spec (expects :3000); 10 workers on a loaded machine flake admin-tables/table-ordering-staff (pass with `--workers=2`). Filtering files still runs every desktop/mobile test when the `venue-closed` spec is included (it depends on those projects).
+- With `cacheComponents`, a `notFound()` after the site shell streamed answers 200 + noindex (the 404 UI renders, no content leaks); `export const instant = false` does NOT change that. Gate inside `Suspense` like `/perfil` and test the 404 UI, not the status.
+- `prisma format` rewrites alignment across the whole (unformatted) schema: never run it; hand-align only the models you add. `prisma migrate dev --create-only --name x` against a scratch DB generates the SQL.
 - Never set `NODE_ENV` on Hostinger. `NEXT_PUBLIC_*` and `SITE_INDEXABLE` need a rebuild; others a restart. Hostinger replaces env vars as a whole set.
 - App connects to DB at `127.0.0.1:3306` on Hostinger, never the `srvNNNN.hstgr.io` host.
 - `next.config.ts` sets `turbopackPluginRuntimeStrategy: "workerThreads"` (Hostinger kills child processes) → requires Node 22 there.
