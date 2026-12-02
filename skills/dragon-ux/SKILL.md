@@ -83,6 +83,18 @@ UI copy is Spanish (Mexico), warm and short, tú form ("Aparta tu lugar", "Tu pe
 - Mono date + time on one line wraps mid-range at 390 px: date in sans bold, time range in `font-mono whitespace-nowrap`.
 - Focus after the focused element disappears: move it in `useLayoutEffect`, not `useEffect` (a passive effect can run a task later; focus sits on `<body>` and RTL `waitFor` can look in that gap).
 - Unit tests of `useTransition` islands: the announcement commits before `isPending` clears; wait for `aria-disabled` to drop before re-rendering or asserting the idle label.
+- Every Server Action called from an admin page re-renders the route (the fresh `requireRole` session check re-sets Better Auth's cookie cache through `nextCookies()`, and a cookie write makes Next refresh). A client editor that holds local state must own it from mount and never re-key on, or reset from, server props that change after each save; reset only on purpose (see `HomeEditor` in `src/components/admin/home/home-editor.tsx`, keyed on the version a discard returned).
+- Reordering a keyed list moves DOM nodes and drops focus: put it back in `useLayoutEffect` (the arrow used, or its sibling when that one is now disabled) and `scrollIntoView({ block: "nearest" })` it.
+- dnd-kit's `DndContext` always renders its own `role="status"` live region; to keep one status per page pass `accessibility={{ container }}` with a detached node and announce drops yourself. Use `MouseSensor` + `TouchSensor` (delay 200 ms, tolerance 5), not `PointerSensor`, or touch skips the delay; keep the grip pointer-only (`aria-hidden`, no `attributes` spread) when ↑/↓ buttons are the keyboard path.
+- Sticky `FormActions` covers the bottom of the screen: give focusable rows `scroll-mb-*` and keep destructive actions (Descartar) out of the bar, away from the thumb.
+- Owner copy on the public home can be one long word: every display-face heading and every
+  owner-copy button/link (`inline-flex`) carries `wrap-anywhere`, or a 28-character label scrolls the
+  page sideways at 390 px. `break-word` is not enough: at phone width a grid track sizes to the widest
+  unbreakable word of any child, so one long word widens the whole column (already-wrapping siblings too).
+- A row with name + "Editar" + ↑/↓ + switch does not fit one 390 px line: name and "Editar" share line 1
+  in a wrapper that turns `sm:contents`, grip and the other controls take line 2 (`section-list.tsx`).
+- `useId` in a component the client unmounts and mounts again gives a new id: to focus a control
+  after a view swap (list ↔ form), lift the base id to the parent (`rowPartId` in `section-list.tsx`).
 - Hash links into a Suspense-streamed page (`/jugar#mesa-<id>`, `/perfil#mis-compras`, `#abrir`) need the shared `ScrollToHash` (`src/components/site/scroll-to-hash.tsx`): ONE per page without `id` (it scrolls to whatever the hash names), or with `id` when only one target counts. Never one per card — it mounts N client islands for one effect.
 
 ## 7. Deliverables

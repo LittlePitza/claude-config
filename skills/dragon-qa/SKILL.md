@@ -93,6 +93,8 @@ Add here (edit this file, `~/.claude/skills/dragon-qa/SKILL.md`) every recurring
 - **Near-identical email builders differing only in copy** → one builder + `Record<Change, {subject, line, title}>`. Seen: `playerJoinedEmail`/`playerLeftEmail` (PR #18).
 - **Visibility rule re-written in a second query** ("what /jugar shows me" duplicated in a /perfil list) → one `where` builder shared by both, so a link from one list never points to a card the other hides. Seen: `listOwnGameTables` vs `listUpcomingGameTables` (PR #19).
 - **Per-item client island for a page-level concern** (one `ScrollToHash` per card) → one instance that reads `location.hash`; shared UI helpers move to `src/components`, not another feature. Seen: PR #19.
+- **Seed-account credentials + an API `signIn` copied into every e2e spec** (`process.env.SEED_ADMIN_EMAIL ?? …` in ~15 specs) → export the seed accounts from `tests/e2e/accounts.ts` next to `signInAs` and reuse them; do it as its own cleanup PR, not inside a feature. Seen: `admin-home.spec.ts` (F1b), `home-preview.spec.ts`, `admin-shell.spec.ts`, `catalog.spec.ts`, `menu.spec.ts`…
+- **Version-guarded write that awaits the save queue but is not chained on it** (`await flush(); await publish(version)`) → a save fired meanwhile (timer, blur, hide) carries the old version and one of the two answers `stale`. Chain every guarded write on the same queue (`afterSaves(write)`), or freeze the inputs while it runs. Seen: `components/admin/home/use-home-draft.ts` (F1b); expect it again in the F2–F4 editors.
 
 ## 8. Local check pitfalls
 

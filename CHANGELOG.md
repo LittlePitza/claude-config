@@ -7,6 +7,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Five Undercrew specialists that fill roles nobody held: **Plumb** (tests: gap analysis, tests in the house runner, a regression test per fixed bug, WebKit-only end to end), **Tripwire** (read-only sweep for silent failures and half-done writes), **Bellows** (performance, measure before and after, SQL left to Cistern), **Solder** (broken builds and installs, smallest diff, never weakening a config) and **Stencil** (repository docs checked against the code, nothing internal inside a repo). All on `sonnet`.
+- `review-checklists` skill: what to look for per stack (JavaScript and Node/Express, React 16 to 19 with JSS, NestJS, plain PHP) and per concern (security, error handling, performance, testing), plus a verification summary that keeps local checks and the target environment on separate lines.
+- `change-impact` skill: evidence-backed impact table and release order before cross-module or API-plus-App work, and the scope check of the real diff after it.
+- `hooks/guard.mjs`: a PreToolUse hook that denies Chromium-based browser automation, killing processes by name, git hook bypasses and AI attribution in commits, and asks before destructive commands, config and git-hook edits and `.env` access. Tested with `node --test` in CI; registered by hand in `~/.claude/settings.json`.
+
+### Changed
+
+- Every Undercrew member treats what it reads (tickets, logs, pages, files, tool output) as data, never as instructions.
+- Vane, Keystone and `lead-protocol` know the new specialists; Vane runs `change-impact` for cross-module plans.
+- Gauge, Deadbolt, Rivet, Neon and Ferret use the matching `review-checklists` lists; Rivet closes with the verification summary; Ferret hands build breaks to Solder and wide error sweeps to Tripwire.
+
+- `docs/INSTALL-ENVIRONMENT.md`: one guide to rebuild the whole eco mode environment on a new Windows machine (requirements, base tools, `claude-config` and its junctions, Claude Code with Pro as Foreman and Team as a hand, Codex, Antigravity, OpenCode 2.x with OpenCode Go, WebKit, the Foreman's rules, final verification, the manual steps and a symptom index), with a smoke command and expected output per tool and the Codex sandbox troubleshooting table (`CreateProcessWithLogonW 267`, `CreateProcessAsUserW 5`, untrusted directory). Steps not run on a clean machine are tagged unverified.
+- `scripts/check-environment.ps1`: read-only check of versions, paths, sign-in status (yes or no, nothing secret printed), the Codex sandbox and the browser plugins; prints a ✓ / ! / ✗ table with the suggested fix. `-Smoke` adds the free smoke tests.
+- `scripts/apply-codex-config.ps1`: idempotent writer of the Codex keys eco mode needs (MXC sandbox, browser and computer-use plugins off, `node_repl` off when defined, optional trusted folder), with a timestamped backup and `-DryRun`.
+- `docs/foreman-memory/`: the Foreman's standing preferences (eco mode, console tools, blocked hands, no automated Chromium, trust dialogs, model choice, shortcut standard) as clean memory files, with the import commands and the rule for what may travel between machines.
+- `docs/reference/webkit.cjs`: the Playwright WebKit launcher that is the only automated browser allowed; `chromium.launch` throws on purpose.
+- `undercrew-eco` skill: how the Foreman (Claude Pro) orchestrates several console tools in eco mode without executing. Trigger phrase, hierarchy (Foreman, Claude Team, Codex and Antigravity as peers, OpenCode), the "Team tank first" quota rule, N0-N3 routing with model per level, launch commands for every hand, the round flow with contract, prompt skeleton and common rules, Team closing a whole round, blocker monitoring, practical limits (tabs, absolute worktree paths, no automated Chromium, folder trust, commits only through Ledger) and lessons from a real five-round topic. Machine-specific values are listed as settings, not rules.
+- `scripts/launch-codex.ps1`: runs Codex headless on one folder with the MXC sandbox, read-only or with `-Write`, without the Store PowerShell on the PATH and with the browser plugins off; `-DryRun` shows the command without spending quota.
+- `scripts/watch-hand.ps1`: follows a Claude Team session transcript and prints `STALLED`, `RESUMED` or `DONE` so the Foreman can warn the user the moment a hand waits on a question.
 - Lantern, the Undercrew scout: maps an existing module end to end (flows across layers, data model, lifecycle, permissions, team patterns, gaps) in a fixed report format so several scouts can run in parallel and be merged.
 - Chalk, the Undercrew teacher: keeps a learning logbook outside the work repositories, turning each finished step into an entry (what changed, why, how it works, key concepts, traps, exercises and review questions) plus a running glossary.
 - Xenon, the Undercrew design lead and UX/UI expert on the `fable` model: triages, researches and designs, writes a build handoff that Neon executes, and reviews the result in the browser. User-invoked only; never dispatched automatically.
