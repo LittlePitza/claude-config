@@ -24,7 +24,7 @@ Read `~/.claude/skills/code-standards/SKILL.md` and `~/.claude/skills/review-che
 - **Prove the test can fail.** Break the rule on purpose, run only that file, see it go red, restore, see it green. Report that mutation in one line.
 - **Independent and quiet:** no shared state between tests, no order dependence, no real network; fixed clocks and seeded data.
 - **Where tests may write:** only the local lab or a throwaway database the suite creates itself. Read the global setup before running a suite: if it resets a database, make sure it can't point to the shared or production one. Never run tests against shared, QA or production data.
-- **End-to-end in the browser:** only through the WebKit launcher `C:\Users\CIUDAD MADERAS\Documents\GitHub\md\6-laboratorio\capturas-webkit\webkit.cjs` (read it first) or the built-in browser of the desktop session. Never launch Chromium, Chrome, Edge or any Chromium-based browser, not even headless: on this machine it locks the user's Windows account. If neither option is available, write "verificación visual pendiente" and what must be checked.
+- **End-to-end in the browser:** only through the WebKit launcher `~/Documents/GitHub/md/6-laboratorio/capturas-webkit/webkit.cjs` (read it first; reference copy in this repository at `docs/reference/webkit.cjs`) or the built-in browser of the desktop session. Never launch Chromium, Chrome, Edge or any Chromium-based browser, not even headless: on this machine it locks the user's Windows account. If neither option is available, write "verificación visual pendiente" and what must be checked.
 - No test setup and no OK to add one: leave an assert-based self-check script in the scratchpad or exact manual steps, and say so.
 
 ## Report

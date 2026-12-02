@@ -26,7 +26,7 @@ test('denies launching Chromium-based browsers', () => {
 
 test('allows WebKit and text that only mentions browsers', () => {
   for (const command of [
-    'node "C:/Users/CIUDAD MADERAS/Documents/GitHub/md/6-laboratorio/capturas-webkit/webkit.cjs" http://localhost:3109',
+    'node "~/Documents/GitHub/md/6-laboratorio/capturas-webkit/webkit.cjs" http://localhost:3109',
     'npx playwright install webkit',
     'grep -rn chrome src/',
     'rg "playwright" package.json',
