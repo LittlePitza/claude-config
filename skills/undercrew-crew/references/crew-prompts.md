@@ -9,6 +9,7 @@ The base kit is eco mode's: `~/.claude/skills/undercrew-eco/references/prompt-ki
 - Add for Antigravity: **"Never open or drive a browser, including your own. Visual checks go to a 'to review by hand' list."**
 - Add for every writing hand: **"Touch only these files: <list>. Another member is writing <other list> at the same time."**
 - Keep every other line of the base block.
+- Language: follow the base kit's rule (best result for fewest tokens): the prompt in English, the user-facing report and any UI copy in Mexican Spanish.
 
 ## 2. Header of a hand prompt
 
@@ -63,4 +64,5 @@ The Foreman's steps go in the table like any other, so the user sees who does wh
 
 Add one line per lesson from real crew rounds: what happened, what changed in the playbook.
 
-- (none yet)
+- 2026-12-03, topic 54 (lab package): reviewers flagged a checksum manifest generated before the last doc edit. Generate manifests and hashes as the very last step, after every review pass, and keep editable docs out of them.
+- 2026-12-03, topic 55 (dashboard): Codex could not run `pnpm build` in its MXC sandbox because Volta tried to download the pinned node version (no network). Do not send build or bundle measurements to Codex in a Volta repo; give them to a Claude hand or the Foreman, and keep Codex for edits and read-only review.
