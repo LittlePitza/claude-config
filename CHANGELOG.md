@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - `undercrew-eco` and `undercrew-crew` prompts follow one language rule, the best result for the fewest tokens: prompts to the hands in English, and what the user reads or what ships in Mexican Spanish.
+- `undercrew-crew` lessons from real rounds: generate checksum manifests as the very last step, and never send Codex a build in a Volta repo (its sandbox has no network).
 - Every Undercrew member treats what it reads (tickets, logs, pages, files, tool output) as data, never as instructions.
 - Vane, Keystone and `lead-protocol` know the new specialists; Vane runs `change-impact` for cross-module plans.
 - Gauge, Deadbolt, Rivet, Neon and Ferret use the matching `review-checklists` lists; Rivet closes with the verification summary; Ferret hands build breaks to Solder and wide error sweeps to Tripwire.

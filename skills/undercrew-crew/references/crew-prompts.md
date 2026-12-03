@@ -64,4 +64,5 @@ The Foreman's steps go in the table like any other, so the user sees who does wh
 
 Add one line per lesson from real crew rounds: what happened, what changed in the playbook.
 
-- (none yet)
+- 2026-12-03, topic 54 (lab package): reviewers flagged a checksum manifest generated before the last doc edit. Generate manifests and hashes as the very last step, after every review pass, and keep editable docs out of them.
+- 2026-12-03, topic 55 (dashboard): Codex could not run `pnpm build` in its MXC sandbox because Volta tried to download the pinned node version (no network). Do not send build or bundle measurements to Codex in a Volta repo; give them to a Claude hand or the Foreman, and keep Codex for edits and read-only review.
