@@ -9,6 +9,7 @@ The base kit is eco mode's: `~/.claude/skills/undercrew-eco/references/prompt-ki
 - Add for Antigravity: **"Never open or drive a browser, including your own. Visual checks go to a 'to review by hand' list."**
 - Add for every writing hand: **"Touch only these files: <list>. Another member is writing <other list> at the same time."**
 - Keep every other line of the base block.
+- Language: follow the base kit's rule (best result for fewest tokens): the prompt in English, the user-facing report and any UI copy in Mexican Spanish.
 
 ## 2. Header of a hand prompt
 

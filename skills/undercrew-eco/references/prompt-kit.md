@@ -1,6 +1,13 @@
 # Prompt kit
 
-Every prompt is self-contained: the hand has none of the Foreman's context. Write it in the language the hand should read (the user's own notes use Spanish); keep identifiers in English and ask for reports in Mexican Spanish.
+Every prompt is self-contained: the hand has none of the Foreman's context.
+
+**Language: pick whatever gives the best result for the fewest tokens (user's rule, 2026-12-03).** By default that means:
+- **Prompts, briefs, contracts and the rules block in English.** English costs fewer tokens than Spanish for the same text, and every model in the crew (Claude, Codex, Gemini, OpenCode's models) follows English instructions most reliably.
+- **Spanish where the user reads it or where it ships:** reports and notes that land in the user's notebook, interface copy, commit messages and comments in repos whose convention is Spanish. Ask for those "in Mexican Spanish" explicitly, and quote fixed UI strings verbatim in Spanish inside the English prompt.
+- **Identifiers always in English.**
+- A hand-to-Foreman report that only the Foreman reads may be English. Anything the user will open stays Spanish.
+- If a model clearly does better in another language for a given task, use that one and note why in the round index.
 
 ## Prompt skeleton
 
