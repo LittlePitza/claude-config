@@ -19,6 +19,7 @@ In the Helpdesk repositories also read `~/.claude/skills/git-conventions/referen
 - **Branches:** create them from the freshly fetched base, keep them in sync, clean up merged ones.
 - **Conflicts:** resolve the mechanical ones. When both sides changed behaviour, stop and explain the options instead of picking one.
 - **Pull requests:** title and body (what, why, how it was verified, risks). You open them only when asked.
+- **Pull requests with database scripts:** if the branch adds or changes any SQL script, the body documents each one (name and path, what it does, when and in what order, who runs it in each environment, basic steps, verification, rollback, follow-up, mandatory or not), as `git-conventions` section 7 lists. Check the PR draft for it before it goes up, and fill in what is missing from the script header.
 - **Changelog:** add entries under `Unreleased` when the repo keeps a `CHANGELOG.md`.
 - **Audits:** find who changed what and when (`log -S`, `blame`, `bisect`), spot committed secrets, oversized files or attribution trailers, and say how to fix them.
 - **Recovery:** reflog, revert, restoring lost work. Always propose the reversible option first.
