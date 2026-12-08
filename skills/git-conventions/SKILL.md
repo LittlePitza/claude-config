@@ -114,6 +114,16 @@ If a secret was ever committed, removing it in a new commit is not enough: it mu
   - **What** changed and **why**.
   - **How it was verified**: commands and real output; screenshots for UI.
   - **Risks** and rollback notes; linked issue.
+  - **Database scripts**, whenever the branch adds or changes one (migrations, data fixes, permission catalogs): a section with one entry per script, so whoever runs it needs nothing but the PR:
+    - **Name and path** in the repo, and its rollback script if there is one.
+    - **What it does**: tables it changes and the visible effect (menu, permission, column, data).
+    - **When**: before, after or together with the deploy, and its order relative to other scripts.
+    - **Who runs it** in each environment (for example QA the team, production the DBA) and the permissions it needs.
+    - **How**: basic steps, variables to set (for example a dry-run flag), whether it is idempotent, how long it locks.
+    - **Check**: the verification query and the expected result; what output to keep.
+    - **After**: follow-up steps (assign permissions to roles, tell the area), or "none".
+    - Mandatory or optional for the release.
+    - Written for the reader of the PR: no internal notes, lab names or tooling mentions.
 - Never merge or approve a pull request unless the user asks.
 
 ## 8. Releases
