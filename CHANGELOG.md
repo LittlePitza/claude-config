@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- **Turnstile**, the Undercrew's user-testing department (`sonnet`): builds a cast of personas (age, personality, tech skill, device, goal), runs each one through the app in a lab without knowing the code, keeps the cast between rounds and consolidates what got hard, what they liked and what they would change. Lab only, WebKit only, never completes a payment.
 - `undercrew-crew` skill, triggered by "undercrew -crew": the Foreman on Claude Max leads Antigravity (Gemini AI Pro) and Codex (ChatGPT) as one crew and works inside the round. Trust order Claude, Gemini, ChatGPT decides who owns critical work and how deep each review goes; launch the hands first, then the Foreman's own steps; every result cross-reviewed by another model family; 8.5/10 gate; only the Foreman commits; Claude models inside Antigravity as overflow on the Gemini quota; Claude Team only when the user names it. References: prompt changes over eco mode's kit and the quota tanks with their fallbacks.
 - `scripts/watch-hand.ps1` without `-PromptName` watches only a report file and prints `WAITING` every `-IdleMinutes`, for Codex and Antigravity hands.
 
