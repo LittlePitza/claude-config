@@ -76,6 +76,7 @@ The general-purpose team, for any project except `dragon-bg`.
 | **Bellows** | Performance. Measures first, finds where time and memory go in Node, React, the bundle or the network; SQL stays with Cistern. | Sonnet | Read-only + browser |
 | **Solder** | Build fixer. Broken builds, installs, type and lint errors, with the smallest diff and never by weakening a config. | Sonnet | Full |
 | **Stencil** | Repository docs. README, setup, environment variables, API reference, changelog; every claim checked against the code. | Sonnet | Full, docs only |
+| **Turnstile** | User testing. Builds a cast of personas (age, personality, tech skill, goal) who use the app in a lab without knowing the code, and consolidates what got hard, what they liked and what they would change. Never completes a payment. | Sonnet | Lab browser (WebKit) + notebook only |
 
 **Leads and juniors.** Keystone and Xenon are leads: only the user invokes them, and they follow the `lead-protocol` skill. They launch the juniors (Spark, Lantern) themselves; a hook in their definition blocks any other launch. Every other member reaches the work through a dispatch plan the user approves and the Foreman launches. No other member can launch agents (`disallowedTools: Agent`).
 
@@ -114,6 +115,7 @@ Dedicated to `dragon-bg` (Next.js 16, Prisma 7/MariaDB, Hostinger). They read th
 | A slow screen, endpoint or job | Undercrew | Bellows measures (Cistern for SQL), Rivet or Neon builds |
 | The build, install or type check is broken | Undercrew | Solder |
 | README, setup guide, API reference out of date | Undercrew | Stencil |
+| "How would real customers live this screen?" | Undercrew | Turnstile tests with personas; Neon or Xenon fix |
 
 These are the members to name when you want one. When the Foreman delegates, it announces the team and the member: *"Undercrew → Vane plans, Rivet builds, Gauge reviews, Ledger commits."*
 
@@ -372,7 +374,7 @@ claude-config/
 ├── agents/                   team members, one file each
 │   ├── keystone.md  vane.md  rivet.md  ferret.md  cistern.md  gauge.md
 │   ├── neon.md  xenon.md  deadbolt.md  ledger.md  lantern.md  chalk.md  spark.md
-│   ├── plumb.md  tripwire.md  bellows.md  solder.md  stencil.md                 Undercrew
+│   ├── plumb.md  tripwire.md  bellows.md  solder.md  stencil.md  turnstile.md   Undercrew
 │   └── dragon.md  dragon-ux.md  dragon-qa.md  dragon-jr.md Brood
 ├── skills/
 │   ├── git-conventions/      the Git rulebook for every repository

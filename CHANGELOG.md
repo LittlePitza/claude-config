@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- **Turnstile**, the Undercrew's user-testing department (`sonnet`): builds a cast of personas (age, personality, tech skill, device, goal), runs each one through the app in a lab without knowing the code, keeps the cast between rounds and consolidates what got hard, what they liked and what they would change. Lab only, WebKit only, never completes a payment.
 - `docs/foreman/CLAUDE.md`: the Foreman's default way of working, imported from `~/.claude/CLAUDE.md`. It does the work in the main session with the skills and delegates only to explore (Lantern), for independent parallel work bound by a contract, or for one fresh review at the end (Gauge, Deadbolt, Cistern). Every task starts from a three-line done criterion, long runs use `/goal`, and the rules that must always hold are written there instead of in saved memory.
 - `evals/`: the method and templates to measure any change to how the crew works, with three real tasks run before and after (quota, the user's minutes, rounds, pass or fail). Filled tasks and results stay outside the repository.
 

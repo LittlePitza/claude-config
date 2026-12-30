@@ -66,3 +66,4 @@ Add one line per lesson from real crew rounds: what happened, what changed in th
 
 - 2026-12-03, topic 54 (lab package): reviewers flagged a checksum manifest generated before the last doc edit. Generate manifests and hashes as the very last step, after every review pass, and keep editable docs out of them.
 - 2026-12-03, topic 55 (dashboard): Codex could not run `pnpm build` in its MXC sandbox because Volta tried to download the pinned node version (no network). Do not send build or bundle measurements to Codex in a Volta repo; give them to a Claude hand or the Foreman, and keep Codex for edits and read-only review.
+- 2026-12-04, topic reportes-multicampo R5: `launch-codex.ps1` passes the prompt as an argument, and a prompt with appended appendices (~34 KB) failed with «el nombre del archivo o la extensión es demasiado largo» (Windows command-line limit ~32 KB). Over ~30 KB, pipe the prompt through stdin (`codex exec … -`); the launcher should do it by itself.
