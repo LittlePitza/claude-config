@@ -41,7 +41,8 @@ This repository is the single source of truth for two development teams and the 
 
 - **Agents** (`agents/`) are team members. Each one has a role, a personality, a model size and a set of rules.
 - **Skills** (`skills/`) are shared knowledge: project maps, review checklists, design systems and the Git rulebook.
-- **The Foreman** is the main session. It takes every request, routes it to the right team and member, checks what comes back and delivers one consolidated report. Team members never talk to each other; every hand-off goes through the Foreman. The one exception: the leads (Keystone, Xenon) launch the juniors (Spark, Lantern) directly.
+- **The Foreman** is the main session. It does most of the work itself with the shared skills, and delegates only when the context gains from it: Lantern to explore, independent parallel work bound by a contract, and a fresh review at the end (Gauge, Deadbolt, Cistern). Its rules live in [`docs/foreman/CLAUDE.md`](docs/foreman/CLAUDE.md). Team members never talk to each other; every hand-off goes through the Foreman. The one exception: the leads (Keystone, Xenon) launch the juniors (Spark, Lantern) directly.
+- **Evals** (`evals/`) measure every change to how the crew works: three real tasks, before and after.
 
 Members report in Mexican Spanish. Code, commits and documentation are always in English.
 
@@ -114,7 +115,7 @@ Dedicated to `dragon-bg` (Next.js 16, Prisma 7/MariaDB, Hostinger). They read th
 | The build, install or type check is broken | Undercrew | Solder |
 | README, setup guide, API reference out of date | Undercrew | Stencil |
 
-When the Foreman delegates, it announces the team and the member: *"Undercrew → Vane plans, Rivet builds, Gauge reviews, Ledger commits."*
+These are the members to name when you want one. When the Foreman delegates, it announces the team and the member: *"Undercrew → Vane plans, Rivet builds, Gauge reviews, Ledger commits."*
 
 ---
 
@@ -160,6 +161,14 @@ The installer:
 
 It is safe to run again: links that are already correct are left as they are. Run it again whenever a new skill is added.
 
+**The Foreman's rules.** Add this line to `~/.claude/CLAUDE.md` (create the file if it does not exist) so every session loads them:
+
+```
+@~/repos/claude-config/docs/foreman/CLAUDE.md
+```
+
+Since Claude Code 2.1.348, saved memories are context, not strict instructions, so rules that must hold go here or in the guard hook, not in `docs/foreman-memory/`.
+
 **Verify:** open a new session and run `/agents`, or ask which agents are available.
 
 > The Brood expects `dragon-bg` at `~/repos/dragon-bg`. Clone it there, or adjust the path in `agents/dragon.md` and `skills/dragon-bg/SKILL.md`.
@@ -182,7 +191,7 @@ Read the diff before every push: team members can write into their skills, and n
 
 ## Working with the teams
 
-Ask normally; the Foreman picks the member from each description.
+Ask normally: the Foreman does the work itself and brings in a member only for exploring, independent parallel work or a final review. Write what done looks like in the request, or let the Foreman propose it; for long or unattended work, start it with `/goal` and that criterion.
 
 ```
 Review PR #18 in dragon-bg                      → Brood · dragon-qa
@@ -195,7 +204,7 @@ Name a member when you want someone specific:
 Have Deadbolt review the login flow before the release.
 ```
 
-Chain work, the way a team thread does:
+Chain members only when you want that split; for most tasks one session that builds and one review at the end costs less:
 
 ```
 Vane plans how to harden the permissions, Rivet implements it, Gauge reviews it and Ledger prepares the commits.
@@ -390,8 +399,10 @@ claude-config/
 │   └── apply-codex-config.ps1  writes the Codex keys eco mode needs, with a backup (Windows)
 ├── docs/
 │   ├── INSTALL-ENVIRONMENT.md  step-by-step setup of a new machine
+│   ├── foreman/CLAUDE.md     the Foreman's way of working, imported from ~/.claude/CLAUDE.md
 │   ├── foreman-memory/       clean extract of the Foreman's standing preferences
 │   └── reference/webkit.cjs  the only browser launcher allowed for automated checks
+├── evals/                    how to measure a change to the crew: method and templates
 ├── .githooks/commit-msg      commit-message rules
 ├── .github/                  CI, Dependabot, CODEOWNERS, PR template
 ├── CHANGELOG.md

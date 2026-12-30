@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- `docs/foreman/CLAUDE.md`: the Foreman's default way of working, imported from `~/.claude/CLAUDE.md`. It does the work in the main session with the skills and delegates only to explore (Lantern), for independent parallel work bound by a contract, or for one fresh review at the end (Gauge, Deadbolt, Cistern). Every task starts from a three-line done criterion, long runs use `/goal`, and the rules that must always hold are written there instead of in saved memory.
+- `evals/`: the method and templates to measure any change to how the crew works, with three real tasks run before and after (quota, the user's minutes, rounds, pass or fail). Filled tasks and results stay outside the repository.
+
 - `undercrew-crew` skill, triggered by "undercrew -crew": the Foreman on Claude Max leads Antigravity (Gemini AI Pro) and Codex (ChatGPT) as one crew and works inside the round. Trust order Claude, Gemini, ChatGPT decides who owns critical work and how deep each review goes; launch the hands first, then the Foreman's own steps; every result cross-reviewed by another model family; 8.5/10 gate; only the Foreman commits; Claude models inside Antigravity as overflow on the Gemini quota; Claude Team only when the user names it. References: prompt changes over eco mode's kit and the quota tanks with their fallbacks.
 - `scripts/watch-hand.ps1` without `-PromptName` watches only a report file and prints `WAITING` every `-IdleMinutes`, for Codex and Antigravity hands.
 
@@ -16,6 +19,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `hooks/guard.mjs`: a PreToolUse hook that denies Chromium-based browser automation, killing processes by name, git hook bypasses and AI attribution in commits, and asks before destructive commands, config and git-hook edits and `.env` access. Tested with `node --test` in CI; registered by hand in `~/.claude/settings.json`.
 
 ### Changed
+
+- Every agent carries an `effort` level in its frontmatter (low for Spark and Hatchling, high for design, security, data, bugs and review, medium for the rest), and the validator checks it. Opus 5.6 and Sonnet 5.6 start at medium and do not keep the levels saved for 5.5.
+- `lead-protocol` drives unattended runs with `/goal` (a done criterion plus a turn limit) instead of a cron job that pinged the lead.
+- `hooks/guard.mjs` joins argv-style command arrays before checking them, so a browser launch cannot hide behind commas; new tests cover malformed input and the command line entry point end to end.
+- README: the Foreman works first and delegates by context, and the install steps add the import of its rules.
 
 - `undercrew-eco` and `undercrew-crew` prompts follow one language rule, the best result for the fewest tokens: prompts to the hands in English, and what the user reads or what ships in Mexican Spanish.
 - `undercrew-crew` lessons from real rounds: generate checksum manifests as the very last step, and never send Codex a build in a Volta repo (its sandbox has no network).
