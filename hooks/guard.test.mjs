@@ -115,3 +115,26 @@ test('fails open on unknown tools and empty input', () => {
   assert.equal(evaluate({ tool_name: 'Grep', tool_input: { pattern: 'msedge' } }), null);
   assert.equal(evaluate({ tool_name: 'Bash', tool_input: {} }), null);
 });
+
+test('treats malformed payloads as data, never as a crash', () => {
+  assert.equal(evaluate(null), null);
+  assert.equal(evaluate({ tool_name: 'Bash', tool_input: null }), null);
+  assert.equal(decision(evaluate({ tool_name: 'Bash', tool_input: { command: ['msedge', 'http://localhost'] } })), 'deny');
+  assert.equal(decision(evaluate({ tool_name: 'Read', tool_input: { file_path: 42 } })), 'allow');
+});
+
+test('the command line entry point blocks a real launch and lets bad input through', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const guard = new URL('./guard.mjs', import.meta.url).pathname;
+  const run = (stdin) => spawnSync(process.execPath, [guard], { input: stdin, encoding: 'utf8' });
+
+  const launch = run(JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'start chrome http://localhost' } }));
+  assert.equal(launch.status, 0);
+  assert.equal(JSON.parse(launch.stdout).hookSpecificOutput.permissionDecision, 'deny');
+
+  for (const stdin of ['', 'not json', '{"tool_name":']) {
+    const result = run(stdin);
+    assert.equal(result.status, 0, stdin);
+    assert.equal(result.stdout, '', stdin);
+  }
+});

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const MODELS = ['haiku', 'sonnet', 'opus', 'fable', 'inherit'];
+const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 const COLORS = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'cyan'];
 const NAME = /^[a-z][a-z0-9-]*$/;
 export const SUBJECT = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: \S.*$/;
@@ -42,6 +43,7 @@ for (const entry of readdirSync(agentsDir).filter((f) => f.endsWith('.md'))) {
   names.add(fm.name);
   if (!fm.description || fm.description.length < 40) fail(file, 'description missing or too short');
   if (!MODELS.includes(fm.model)) fail(file, `model must be one of ${MODELS.join(', ')}`);
+  if (fm.effort && !EFFORTS.includes(fm.effort)) fail(file, `effort must be one of ${EFFORTS.join(', ')}`);
   if (fm.color && !COLORS.includes(fm.color)) fail(file, `color must be one of ${COLORS.join(', ')}`);
 }
 
