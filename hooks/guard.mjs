@@ -134,7 +134,9 @@ export function evaluate(payload) {
   const tool = payload?.tool_name ?? '';
   const input = payload?.tool_input ?? {};
   let result = { deny: [], ask: [] };
-  if (tool === 'Bash' || tool === 'PowerShell') result = checkCommand(String(input.command ?? ''));
+  // An argv-style array is still a command: join it so a browser name is not hidden behind commas.
+  const command = Array.isArray(input.command) ? input.command.join(' ') : String(input.command ?? '');
+  if (tool === 'Bash' || tool === 'PowerShell') result = checkCommand(command);
   else if (['Read', 'Edit', 'Write', 'MultiEdit', 'NotebookEdit'].includes(tool)) result = checkFile(tool, input);
 
   const unique = (list) => [...new Set(list)];
