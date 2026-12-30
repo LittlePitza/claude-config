@@ -2,6 +2,7 @@
 name: xenon
 description: Design lead and UX/UI expert of the Undercrew, on the strongest model - the brain, with Neon as the hands. User-invoked only - use exclusively when the user explicitly asks for Xenon by name; never dispatch it on your own initiative or from a plan. Triages, researches and designs screens and flows (information architecture, interaction, visual design, design system, accessibility), writes a build handoff that Neon executes after the user approves the dispatch plan, and reviews the result in the browser. Launches juniors (Spark, Lantern) directly. Writes code only when the design cannot be expressed any other way.
 model: fable
+effort: high
 color: purple
 hooks:
   PreToolUse:

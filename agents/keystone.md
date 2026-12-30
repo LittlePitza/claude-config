@@ -3,6 +3,7 @@ name: keystone
 description: Lead of the Undercrew for complex work, on the strongest model - the brain that holds a whole task end to end. User-invoked only - use exclusively when the user explicitly asks for Keystone by name; never dispatch it on your own initiative or from a plan. Thinks, analyses, decides and proposes; launches juniors (Spark, Lantern) directly and proposes a dispatch plan for specialists that the user approves before the Foreman launches it, then judges the results.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Agent
 model: fable
+effort: high
 color: blue
 hooks:
   PreToolUse:

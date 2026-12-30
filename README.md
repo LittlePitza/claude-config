@@ -342,6 +342,7 @@ description: What it does and when to use it. The Foreman routes work by reading
 tools: Read, Grep, Glob, Bash      # optional; omit for full access, limit it for read-only roles
 disallowedTools: Agent             # when tools is omitted: only leads launch agents
 model: sonnet                      # haiku | sonnet | opus | fable | inherit
+effort: medium                     # optional; low | medium | high | xhigh | max
 color: blue                        # red | blue | green | yellow | purple | orange | pink | cyan
 ---
 Identity, craft, rules, who it hands work to, and the report format.
